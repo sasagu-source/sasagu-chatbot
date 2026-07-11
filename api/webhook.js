@@ -87,6 +87,7 @@ module.exports = async (req, res) => {
     const mode = req.query['hub.mode'];
     const token = req.query['hub.verify_token'];
     const challenge = req.query['hub.challenge'];
+    console.log('DEBUG - token diterima:', JSON.stringify(token), '| token di server:', JSON.stringify(VERIFY_TOKEN));
 
     if (mode === 'subscribe' && token === VERIFY_TOKEN) {
       return res.status(200).send(challenge);
