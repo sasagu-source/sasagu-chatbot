@@ -377,7 +377,7 @@
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbwOjcnITG9HsDpcaFewPwHuUYLkXUxvNDgehNSNKNhopWNnc2084gCCRgs5hYo-idxhwg/exec';
     const WA_NUMBER = '628114804300';
-    const MKT_API_URL = 'https://script.google.com/macros/s/AKfycbw2aFL8LdQs4BDnrVvlGMqJJF_fHhOFYq3P6kLE2crD6e1Tu8eufZxYRrVJJPbKpRL4/exec';
+    const MKT_API_URL = 'https://script.google.com/macros/s/AKfycbwIbsXppk9YkR83jP6hFDaVUYKnmOXxvXL3TbdRqK782O5ZZmIbBuF0H2yJuI6ePKgC9w/exec';
 
     const DAFTAR_AKUN = [
       '@sasagu.id',
@@ -492,7 +492,8 @@
       const cur = String(selectedVal || '').trim();
       const opts = mktKegiatanList.map(k => {
         const id = String(k.id_kegiatan || '').trim();
-        const label = `${id} — ${(k.nama_kegiatan || '').slice(0, 32)}`;
+        const statusTag = k.status ? `[${k.status}] ` : '';
+        const label = `${id} — ${statusTag}${(k.nama_kegiatan || '').slice(0, 32)}`;
         return `<option value="${escHtml(id)}" ${cur === id ? 'selected' : ''}>${escHtml(label)}</option>`;
       });
       if (cur && !mktKegiatanList.some(k => String(k.id_kegiatan || '').trim() === cur)) {
@@ -839,10 +840,16 @@
 
     async function loadKegiatanRef() {
       try {
-        const url = MKT_API_URL + (MKT_API_URL.includes('?') ? '&' : '?') + 't=' + Date.now();
+        const sep = MKT_API_URL.includes('?') ? '&' : '?';
+        const url = `${MKT_API_URL}${sep}action=logbook_status&t=${Date.now()}`;
         const res = await fetch(url);
         const json = await res.json();
-        mktKegiatanList = json.kegiatan || [];
+        mktKegiatanList = Array.isArray(json.items)
+          ? json.items
+          : (Array.isArray(json.kegiatan) ? json.kegiatan : []);
+        if (typeof updateFilters === 'function') updateFilters();
+        if (typeof renderContent === 'function') renderContent();
+        if (typeof renderStories === 'function') renderStories();
       } catch {
         mktKegiatanList = [];
       }
