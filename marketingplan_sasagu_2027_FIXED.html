@@ -1,0 +1,2060 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SASAGU Marketing Command Center</title>
+  <style>
+    :root {
+      --primary: #13482A;
+      --primary-hover: #0e361f;
+      --primary-light: #e8f1ec;
+      --bg: #F5F4F0;
+      --card: #FFFFFF;
+      --text: #1F2937;
+      --muted: #6B7280;
+      --border: #E5E7EB;
+      --warn-bg: #FEF3C7;
+      --warn-text: #92400E;
+      --warn-border: #F59E0B;
+      --danger-bg: #FEE2E2;
+      --danger-text: #B91C1C;
+      --ok-bg: #D1FAE5;
+      --ok-text: #065F46;
+      --info-bg: #DBEAFE;
+      --info-text: #1E40AF;
+      --purple-bg: #EDE9FE;
+      --purple-text: #5B21B6;
+    }
+
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; line-height: 1.45; }
+    .container { max-width: 1180px; margin: 0 auto; }
+
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+    h1 { margin: 0; font-size: 1.38rem; font-weight: 800; color: var(--primary); letter-spacing: -0.02em; }
+    .status-bar { font-size: 0.78rem; color: var(--muted); margin-top: 2px; font-weight: 500; }
+
+    .demo-banner { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border); border-radius: 10px; padding: 10px 14px; font-size: 0.81rem; margin-bottom: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .demo-banner strong { font-weight: 800; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .tab-btn { background: #fff; color: var(--text); border: 1px solid var(--border); padding: 8px 15px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+    .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 2px 6px rgba(19, 72, 42, 0.2); }
+    .hidden { display: none !important; }
+
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden; }
+    .card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .card-title { margin: 0; font-size: 0.96rem; font-weight: 700; color: var(--primary); }
+    .card-desc { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .kpi-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 13px 14px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+    .kpi-card.primary { background: var(--primary-light); border-color: #c2dacb; }
+    .kpi-card.warn { background: var(--warn-bg); border-color: #fcd34d; }
+    .kpi-card.danger { background: var(--danger-bg); border-color: #fca5a5; }
+    .kpi-label { font-size: 0.69rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.18rem; font-weight: 800; color: var(--primary); margin-top: 4px; overflow-wrap: anywhere; }
+    .kpi-card.danger .kpi-value { color: var(--danger-text); }
+    .kpi-card.warn .kpi-value { color: var(--warn-text); }
+    .kpi-sub { font-size: 0.73rem; color: var(--muted); margin-top: 3px; }
+
+    .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; margin-bottom: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+
+    label.meta-label { display: block; font-size: 0.69rem; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
+    input[type="text"], input[type="number"], input[type="date"], input[type="url"], input[type="password"], input[type="month"], select, textarea {
+      width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.84rem; background: #fff; color: var(--text);
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 2px rgba(19, 72, 42, 0.12); }
+    textarea { min-height: 76px; resize: vertical; }
+
+    .btn { background: var(--primary); color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 0.83rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+    .btn:hover { background: var(--primary-hover); }
+    .btn:disabled { opacity: 0.6; cursor: wait; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+    .btn-outline:hover { background: var(--primary-light); }
+    .btn-copy { background: var(--primary-light); color: var(--primary); border: none; padding: 5px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; }
+    .btn-gpt { background: #111827; color: #fff; }
+    .btn-gpt:hover { background: #000; }
+    .btn-meta { background: #1D4ED8; color: #fff; }
+    .btn-meta:hover { background: #1E40AF; }
+    .btn-danger { background: var(--danger-bg); color: var(--danger-text); border: none; padding: 5px 10px; border-radius: 6px; font-size: 0.74rem; font-weight: 600; cursor: pointer; }
+    .btn-warn { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border); padding: 5px 10px; border-radius: 6px; font-size: 0.74rem; font-weight: 600; cursor: pointer; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
+    .filters select { width: auto; }
+
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; margin-right: 4px; margin-bottom: 3px; white-space: nowrap; }
+    .b-primary { background: var(--primary-light); color: var(--primary); }
+    .b-dark { background: #1F2937; color: #fff; }
+    .b-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .b-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .b-danger { background: var(--danger-bg); color: var(--danger-text); }
+    .b-info { background: var(--info-bg); color: var(--info-text); }
+    .b-purple { background: var(--purple-bg); color: var(--purple-text); }
+
+    .progress-track { width: 100%; height: 9px; background: #E5E7EB; border-radius: 999px; overflow: hidden; margin-top: 5px; }
+    .progress-fill { height: 100%; border-radius: 999px; background: var(--primary); transition: width 0.3s ease; }
+
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.81rem; min-width: 620px; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+    th { background: #F4F7F5; color: var(--primary); font-size: 0.71rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+
+    .cat-bar-item { margin-bottom: 12px; }
+    .cat-bar-head { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px; gap: 8px; flex-wrap: wrap; }
+    .bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .bar-tag { width: 62px; font-size: 0.69rem; font-weight: 700; color: var(--muted); flex-shrink: 0; }
+    .bar-track { flex: 1; height: 16px; background: #F3F4F6; border-radius: 6px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 6px; transition: width 0.35s ease; }
+    .bar-val { width: 112px; text-align: right; font-size: 0.74rem; font-weight: 700; flex-shrink: 0; }
+
+    .kg-box { background: #F4F7F5; border: 1px solid #D5E2DA; border-radius: 10px; padding: 10px; margin-top: 10px; }
+    .kg-mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+    .kg-stat-label { font-size: 0.67rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .kg-stat-val { font-size: 0.86rem; font-weight: 800; color: var(--text); }
+
+    .alert-box { background: var(--danger-bg); color: var(--danger-text); border: 1px solid #fca5a5; border-radius: 10px; padding: 10px 12px; font-size: 0.81rem; font-weight: 600; margin-bottom: 14px; }
+
+    .toast { position: fixed; bottom: 20px; right: 20px; background: #111827; color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 0.84rem; font-weight: 600; display: none; z-index: 1100; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+
+    .calendar-controls{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0;font-size:.78rem;color:var(--text)}
+    .calendar-controls label{display:flex;align-items:center;gap:5px}
+    .calendar-legend{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:8px 0 12px;font-size:.72rem;color:var(--muted)}
+    .legend-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
+    .legend-dot.internal{background:#23734a}
+    .legend-dot.national{background:#2563eb}
+    .priority-tag{display:inline-block;border-radius:4px;padding:2px 5px;font-size:.62rem;font-weight:800}
+    .priority-tag.p1{background:#fee2e2;color:#991b1b}
+    .priority-tag.p2{background:#fef3c7;color:#92400e}
+    .priority-tag.p3{background:#e5e7eb;color:#374151}
+    .calendar-event.internal{border-left-color:#23734a;background:#e8f1ec;color:#17452b}
+    .calendar-event.national{border-left-color:#2563eb;background:#eff6ff;color:#1e40af}
+    .calendar-event .event-meta{display:flex;gap:4px;align-items:center;margin-top:3px;font-size:.6rem;font-weight:600}
+    .calendar-event .priority-tag{font-size:.55rem;padding:1px 4px}
+    .calendar-day{overflow-y:auto}
+    .calendar-empty{padding:10px 12px;margin-bottom:10px;border-radius:8px;background:#F4F7F5;border:1px dashed #c2dacb;color:var(--muted);font-size:.8rem}
+    .calendar-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+    .calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#fff}
+    .calendar-weekday{padding:9px 5px;text-align:center;background:#f1f5f2;color:var(--muted);font-size:.72rem;font-weight:800}
+    .calendar-day{min-height:112px;padding:7px;border-top:1px solid var(--border);border-right:1px solid var(--border);min-width:0}
+    .calendar-day:nth-child(7n){border-right:0}
+    .calendar-day.other-month{background:#fafafa;color:#a1a1aa}
+    .calendar-day.today{background:#f0f8f2}
+    .calendar-date{font-size:.75rem;font-weight:800;margin-bottom:5px}
+    .calendar-event{display:block;width:100%;text-align:left;border:0;border-left:3px solid var(--primary);border-radius:5px;background:#e8f1ec;color:#17452b;padding:5px 6px;margin:4px 0;font-size:.68rem;font-weight:700;cursor:pointer;white-space:normal;line-height:1.25}
+    .calendar-unscheduled{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+    .calendar-unscheduled button{background:#fff;border:1px solid var(--border);border-radius:8px;padding:9px;text-align:left;cursor:pointer}
+    .calendar-detail{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px}
+    .calendar-detail-card{background:#fff;width:min(620px,100%);max-height:90vh;overflow:auto;border-radius:14px;padding:20px;box-shadow:0 15px 45px #0003}
+    .calendar-detail-card h3{margin:0 0 8px;color:var(--primary)}
+    .calendar-detail-row{padding:8px 0;border-bottom:1px solid var(--border);font-size:.86rem}
+    .calendar-detail-row strong{display:block;color:var(--muted);font-size:.68rem;text-transform:uppercase;margin-bottom:2px}
+    @media (max-width: 640px) {
+      body { padding: 10px; }
+      h1 { font-size: 1.18rem; }
+      .grid-cards { grid-template-columns: 1fr; }
+      .bar-val { width: 88px; font-size: 0.68rem; }
+      .calendar-day{min-height:82px;padding:4px}
+      .calendar-event{font-size:.61rem;padding:4px}
+      .calendar-weekday{font-size:.62rem;padding:7px 2px}
+      .calendar-grid{font-size:.8rem}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>SASAGU Marketing Command Center</h1>
+        <div id="syncStatus" class="status-bar">Menghubungkan ke Google Sheets...</div>
+      </div>
+      <div class="row">
+        <button type="button" id="openSheetBtn" class="btn btn-outline" onclick="requestProtectedAction('sheet')">Buka Google Sheet ↗</button>
+        <button type="button" class="btn btn-outline" onclick="requestProtectedAction('api')">Pengaturan API</button>
+        <button type="button" class="btn btn-outline" onclick="loadData()">Refresh Data</button>
+      </div>
+    </header>
+
+    <div id="demoBanner" class="demo-banner hidden">
+      <div>
+        <strong>Mode Demo Lokal Aktif:</strong> <code>API_URL</code> belum diisi atau gagal terhubung ke Google Sheets (<a href="https://docs.google.com/spreadsheets/d/1Em6mUhhIOV5rYB7u8B7J3EyotwCV38omePBOYypSy-w/edit?gid=841054363#gid=841054363" target="_blank" rel="noopener">Spreadsheet SASAGU</a>). Semua perubahan tersimpan sementara di <code>localStorage</code> browser ini. Data <code>Kalender_Nasional</code> hanya tampil jika tersambung ke Google Sheets.
+      </div>
+      <button class="btn-warn" onclick="resetDemoData()">Reset Data Demo</button>
+    </div>
+
+    <div class="card" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0;">
+      <div><strong>Periode Aktif</strong><div class="card-desc">Filter ini berlaku untuk seluruh dashboard dan tab.</div></div>
+      <select id="globalPeriod" onchange="setGlobalPeriod(this.value)" style="min-width:190px;"></select>
+      <span id="periodRangeHint" class="card-desc"></span>
+    </div>
+
+    <div class="tabs">
+      <button id="tab-dashboard" class="tab-btn active" onclick="switchTab('dashboard')">1. Dashboard &amp; Target</button>
+      <button id="tab-kalender" class="tab-btn" onclick="switchTab('kalender')">2. Kalender Marketing</button>
+      <button id="tab-kegiatan" class="tab-btn" onclick="switchTab('kegiatan')">3. Kegiatan &amp; KPI</button>
+      <button id="tab-budget" class="tab-btn" onclick="switchTab('budget')">4. Budget Realtime</button>
+      <button id="tab-evaluasi" class="tab-btn" onclick="switchTab('evaluasi')">5. Evaluasi PDCA</button>
+      <button id="tab-prompt" class="tab-btn" onclick="switchTab('prompt')">6. Strategi &amp; Prompt AI</button>
+    </div>
+
+    <!-- TAB 1: DASHBOARD & TARGET -->
+    <section id="panel-dashboard">
+      <div class="kpi-grid" id="dashboardKpiGrid"></div>
+      <div class="card"><div class="card-head"><div><h2 class="card-title">Target Omzet vs Realisasi</h2><div class="card-desc">Perbandingan untuk periode yang sedang dipilih.</div></div></div><div id="omzetCompareChart"></div></div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Parameter Utama (Tab Config)</h2>
+            <div class="card-desc">Ubah parameter untuk menghitung ulang pagu budget, Break-Even ROAS, dan kuota per lini secara realtime.</div>
+          </div>
+          <button class="btn" id="btnSaveConfig" onclick="saveConfigParams()">Simpan Config</button>
+        </div>
+        <div class="form-grid" style="margin-bottom:0;">
+          <div>
+            <label class="meta-label">Target Omzet Tahunan (Rp)</label>
+            <input type="number" id="cfgTargetOmzet" min="0" step="1000000" />
+          </div>
+          <div>
+            <label class="meta-label">Alokasi Budget Marketing (%)</label>
+            <input type="number" id="cfgBudgetPct" min="0" max="100" step="0.5" />
+          </div>
+          <div>
+            <label class="meta-label">Gross Margin (%)</label>
+            <input type="number" id="cfgGrossMargin" min="1" max="100" step="0.1" />
+          </div>
+          <div>
+            <label class="meta-label">Kapasitas Produksi (pcs/bulan)</label>
+            <input type="number" id="cfgKapasitas" min="100" step="100" />
+          </div>
+          <div>
+            <label class="meta-label">Bulan Awal Aplikasi</label>
+            <input type="month" id="cfgStartPeriod" />
+            <small class="card-desc">Menentukan awal daftar periode aplikasi.</small>
+          </div>
+          <div>
+            <label class="meta-label">Password Owner untuk Config</label>
+            <input type="password" id="cfgAdminPassword" autocomplete="current-password" placeholder="Password Owner" />
+            <small class="card-desc">Validasi dilakukan oleh Apps Script.</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Breakdown Target per Lini Produk</h2>
+            <div class="card-desc">Realisasi omzet ditarik otomatis dari tab <strong>Kegiatan &amp; KPI</strong> berdasarkan kesamaan lini produk.</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Lini Produk</th>
+                <th>Porsi</th>
+                <th>ASP</th>
+                <th>Target Periode</th>
+                <th>Rata-rata Bulanan</th>
+                <th>Kuota / Bln</th>
+                <th>Kuota / Mgg</th>
+                <th>Realisasi Omzet</th>
+                <th style="min-width:130px;">Pencapaian</th>
+              </tr>
+            </thead>
+            <tbody id="targetLiniBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Ringkasan Budget &amp; Omzet per Kategori Kegiatan</h2>
+            <div class="card-desc">Perbandingan visual estimasi vs realisasi budget serta omzet aktual di setiap kategori marketing.</div>
+          </div>
+        </div>
+        <div id="kategoriSummaryContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: KALENDER MARKETING -->
+    <section id="panel-kalender" class="hidden">
+      <div class="card">
+        <div class="card-head"><div><h2 class="card-title">Kalender Marketing SASAGU</h2><div class="card-desc">Kalender gabungan momentum nasional (dari tab <code>Kalender_Nasional</code> di Spreadsheet) dan kegiatan internal SASAGU. Klik setiap event untuk melihat detail.</div></div></div>
+        <div class="calendar-toolbar"><div><strong id="calendarMonthTitle"></strong><div class="card-desc">Momentum nasional adalah referensi, bukan kewajiban membuat kampanye. Hanya kegiatan internal yang menjadi agenda kerja tim.</div></div><div class="row"><button class="btn btn-outline" onclick="moveCalendarMonth(-1)">‹ Bulan lalu</button><button class="btn btn-outline" onclick="goCalendarToday()">Bulan ini</button><button class="btn btn-outline" onclick="moveCalendarMonth(1)">Bulan depan ›</button></div></div>
+        <div class="calendar-controls">
+          <label><input type="checkbox" id="showInternalEvents" checked onchange="renderMarketingCalendar()"> Kegiatan SASAGU</label>
+          <label><input type="checkbox" id="showNationalEvents" checked onchange="renderMarketingCalendar()"> Momentum nasional</label>
+          <label><input type="checkbox" id="showP1" checked onchange="renderMarketingCalendar()"> P1</label>
+          <label><input type="checkbox" id="showP2" checked onchange="renderMarketingCalendar()"> P2</label>
+          <label><input type="checkbox" id="showP3" checked onchange="renderMarketingCalendar()"> P3</label>
+        </div>
+        <div class="calendar-legend"><span><i class="legend-dot internal"></i> Kegiatan SASAGU</span><span><i class="legend-dot national"></i> Momentum nasional</span><span><b class="priority-tag p1">P1</b> Prioritas tinggi</span><span><b class="priority-tag p2">P2</b> Potensial</span><span><b class="priority-tag p3">P3</b> Informasi</span></div>
+        <div id="calendarNotice"></div>
+        <div id="marketingCalendar"></div>
+      </div>
+      <div class="card"><div class="card-head"><div><h2 class="card-title">Belum Dijadwalkan</h2><div class="card-desc">Kegiatan pada periode ini yang belum memiliki tanggal pelaksanaan spesifik.</div></div></div><div id="calendarUnscheduled" class="calendar-unscheduled"></div></div>
+    </section>
+
+    <!-- TAB 3: KEGIATAN & KPI -->
+    <section id="panel-kegiatan" class="hidden">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Tambah Kegiatan Marketing &amp; KPI Baru</h2>
+            <div class="card-desc">Setiap kegiatan wajib memiliki target KPI, estimasi budget, dan target omzet agar terukur.</div>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div>
+            <label class="meta-label">ID Kegiatan (otomatis jika kosong)</label>
+            <input type="text" id="kgId" placeholder="mis. MKT-11" />
+          </div>
+          <div>
+            <label class="meta-label">Periode (Bulan)</label>
+            <select id="kgPeriode"></select>
+          </div>
+          <div>
+            <label class="meta-label">Tanggal Pelaksanaan (opsional)</label>
+            <input type="date" id="kgTanggalKegiatan" />
+          </div>
+          <div>
+            <label class="meta-label">Link KontenPlan (opsional)</label>
+            <input type="url" id="kgKontenplanLink" placeholder="https://..." />
+          </div>
+          <div>
+            <label class="meta-label">Lini Produk</label>
+            <select id="kgLini">
+              <option value="Sasagu Heritage">Sasagu Heritage</option>
+              <option value="Sasagu Moriloka">Sasagu Moriloka</option>
+              <option value="Sasagu Mama">Sasagu Mama</option>
+              <option value="Semua Lini">Semua Lini</option>
+            </select>
+          </div>
+          <div>
+            <label class="meta-label">Kategori</label>
+            <select id="kgKategori">
+              <option value="B2B/Penawaran">B2B/Penawaran</option>
+              <option value="Komunitas/Sampling">Komunitas/Sampling</option>
+              <option value="Digital/Ads">Digital/Ads</option>
+              <option value="Retensi/Promo">Retensi/Promo</option>
+              <option value="Pameran">Pameran</option>
+            </select>
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label class="meta-label">Nama Kegiatan</label>
+            <input type="text" id="kgNama" placeholder="mis. Pameran UMKM Jayapura / Kirim Katalog Bank" />
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label class="meta-label">Goals (Tujuan Bisnis)</label>
+            <input type="text" id="kgGoals" placeholder="mis. Dapatkan 3 deal hampers korporat @100 box" />
+          </div>
+          <div>
+            <label class="meta-label">PIC</label>
+            <input type="text" id="kgPic" placeholder="mis. Herlinda / Minsa" />
+          </div>
+          <div>
+            <label class="meta-label">Status</label>
+            <select id="kgStatus">
+              <option value="Rencana">Rencana</option>
+              <option value="Berjalan">Berjalan</option>
+              <option value="Selesai">Selesai</option>
+            </select>
+          </div>
+          <div>
+            <label class="meta-label" for="kgJenisKpi">Jenis KPI</label>
+            <select id="kgJenisKpi" onchange="updateKpiUnit()">
+              <option value="Reach">Reach</option>
+              <option value="Engagement">Engagement</option>
+              <option value="Leads">Leads</option>
+              <option value="Penjualan">Penjualan</option>
+              <option value="Omzet">Omzet</option>
+              <option value="Followers">Followers</option>
+            </select>
+          </div>
+          <div>
+            <label class="meta-label" style="display:flex;align-items:center;gap:7px;">
+              Target KPI (Angka)
+              <button type="button" class="btn-copy" style="padding:1px 7px;border-radius:50%;font-weight:800;" aria-label="Penjelasan Target KPI" onclick="toggleKpiHelp()">?</button>
+            </label>
+            <input type="number" id="kgTargetKpi" min="0" step="1" placeholder="mis. 10000" />
+            <div id="kgKpiHelp" class="card-desc hidden" style="margin-top:7px;padding:10px;background:var(--primary-light);border-radius:8px;">
+              <strong id="kgKpiHelpTitle">Reach</strong>
+              <div id="kgKpiHelpDesc">Jumlah akun unik yang dijangkau.</div>
+              <div style="margin-top:4px;">Contoh target: <strong id="kgKpiHelpExample">10.000</strong></div>
+              <div style="margin-top:4px;">Satuan: <strong id="kgKpiHelpUnit">Akun</strong></div>
+              <div style="margin-top:6px;color:var(--muted);">Masukkan angka target sesuai jenis KPI yang dipilih. Satuan dapat disesuaikan.</div>
+            </div>
+          </div>
+          <div>
+            <label class="meta-label">Satuan KPI (bisa disesuaikan)</label>
+            <input type="text" id="kgSatuanKpi" placeholder="Satuan KPI" />
+          </div>
+          <div>
+            <label class="meta-label">Estimasi Budget (Rp)</label>
+            <input type="number" id="kgEstBudget" placeholder="mis. 1500000" />
+          </div>
+          <div>
+            <label class="meta-label">Target Omzet (Rp)</label>
+            <input type="number" id="kgTargetOmzet" placeholder="mis. 15000000" />
+          </div>
+          <div>
+            <label class="meta-label">Minggu</label>
+            <select id="kgMinggu" onchange="toggleCustomMingguInput()">
+              <option value="">-- Kosong / Isi Manual --</option>
+              <option value="Minggu 1">Minggu 1</option>
+              <option value="Minggu 2">Minggu 2</option>
+              <option value="Minggu 3">Minggu 3</option>
+              <option value="Minggu 4">Minggu 4</option>
+              <option value="Minggu 5">Minggu 5</option>
+            </select>
+            <input type="text" id="kgMingguCustom" class="hidden" style="margin-top:6px;" placeholder="Ketik minggu manual (atau biarkan kosong)" />
+          </div>
+          <div>
+            <label class="meta-label">Kanal</label>
+            <select id="kgKanal" onchange="syncSubKanalOptions()">
+              <option value="">-- Kosong / Isi Manual --</option>
+              <option value="Digital & Sosial Media">Digital &amp; Sosial Media</option>
+              <option value="WhatsApp & Direct Sales">WhatsApp &amp; Direct Sales</option>
+              <option value="B2B & Instansi">B2B &amp; Instansi</option>
+              <option value="Offline, Komunitas & Event">Offline, Komunitas &amp; Event</option>
+            </select>
+            <input type="text" id="kgKanalCustom" class="hidden" style="margin-top:6px;" placeholder="Ketik kanal manual (atau biarkan kosong)" />
+          </div>
+          <div>
+            <label class="meta-label">Sub Kanal</label>
+            <select id="kgSubKanal" onchange="toggleCustomSubKanalInput()"></select>
+            <input type="text" id="kgSubKanalCustom" class="hidden" style="margin-top:6px;" placeholder="Ketik sub kanal manual (atau biarkan kosong)" />
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label class="meta-label">Catatan</label>
+            <input type="text" id="kgCatatan" placeholder="Catatan teknis opsional..." />
+          </div>
+        </div>
+        <button class="btn" id="btnAddKegiatan" onclick="addKegiatan()">+ Tambah Kegiatan</button>
+      </div>
+
+      <div class="filters">
+        <select id="fltKgPeriode" onchange="renderKegiatan()"><option value="ALL">Semua Periode</option></select>
+        <select id="fltKgLini" onchange="renderKegiatan()">
+          <option value="ALL">Semua Lini</option>
+          <option value="Sasagu Heritage">Sasagu Heritage</option>
+          <option value="Sasagu Moriloka">Sasagu Moriloka</option>
+          <option value="Sasagu Mama">Sasagu Mama</option>
+          <option value="Semua Lini">Semua Lini</option>
+        </select>
+        <select id="fltKgKategori" onchange="renderKegiatan()">
+          <option value="ALL">Semua Kategori</option>
+          <option value="B2B/Penawaran">B2B/Penawaran</option>
+          <option value="Komunitas/Sampling">Komunitas/Sampling</option>
+          <option value="Digital/Ads">Digital/Ads</option>
+          <option value="Retensi/Promo">Retensi/Promo</option>
+          <option value="Pameran">Pameran</option>
+        </select>
+        <select id="fltKgStatus" onchange="renderKegiatan()">
+          <option value="ALL">Semua Status</option>
+          <option value="Rencana">Rencana</option>
+          <option value="Berjalan">Berjalan</option>
+          <option value="Selesai">Selesai</option>
+        </select>
+      </div>
+
+      <div id="kegiatanCardsContainer" class="grid-cards"></div>
+    </section>
+
+    <!-- TAB 4: BUDGET REALTIME -->
+    <section id="panel-budget" class="hidden">
+      <div id="budgetWarningBox" class="alert-box hidden"></div>
+      <div class="kpi-grid" id="budgetSummaryGrid"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Input Transaksi Pengeluaran Baru</h2>
+            <div class="card-desc">Setiap transaksi otomatis mengurangi Sisa Budget Realtime &amp; masuk ke Realisasi Budget kegiatan terkait.</div>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div>
+            <label class="meta-label">Tanggal</label>
+            <input type="date" id="bgTanggal" />
+          </div>
+          <div>
+            <label class="meta-label">ID Kegiatan</label>
+            <select id="bgIdKegiatan"></select>
+          </div>
+          <div>
+            <label class="meta-label">Kategori Biaya</label>
+            <select id="bgKategori">
+              <option value="Sewa Booth/Pameran">Sewa Booth/Pameran</option>
+              <option value="Meta Ads">Meta Ads</option>
+              <option value="Cetak Katalog/Tester">Cetak Katalog/Tester</option>
+              <option value="Sampling/Promo">Sampling/Promo</option>
+              <option value="Produksi Konten">Produksi Konten</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+          <div>
+            <label class="meta-label">Nominal (Rp)</label>
+            <input type="number" id="bgNominal" min="0" placeholder="mis. 350000" />
+          </div>
+          <div>
+            <label class="meta-label">Metode Bayar</label>
+            <select id="bgMetode">
+              <option value="Transfer">Transfer</option>
+              <option value="Cash">Cash</option>
+              <option value="QRIS">QRIS</option>
+              <option value="Kartu">Kartu</option>
+            </select>
+          </div>
+          <div>
+            <label class="meta-label">Status Verifikasi</label>
+            <select id="bgStatus">
+              <option value="Tercatat">Tercatat</option>
+              <option value="Verified">Verified</option>
+              <option value="Contoh Awal">Contoh Awal</option>
+            </select>
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label class="meta-label">Keterangan</label>
+            <input type="text" id="bgKeterangan" placeholder="mis. Cetak 25 katalog hampers Heritage & stiker label" />
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label class="meta-label">Link Bukti / Nota Pembayaran (opsional)</label>
+            <input type="url" id="bgBukti" placeholder="https://drive.google.com/..." />
+          </div>
+          <div><label class="meta-label">Nomor Invoice (khusus tagihan)</label><input type="text" id="bgNomorInvoice" placeholder="Nomor invoice Meta" /></div>
+          <div><label class="meta-label">Periode Tagihan</label><input type="text" id="bgPeriodeTagihan" placeholder="mis. 1–31 Jan 2027" /></div>
+          <div><label class="meta-label">Akun Iklan</label><input type="text" id="bgAkunIklan" placeholder="Nama/ID akun iklan" /></div>
+          <div><label class="meta-label">Pemilik Kartu / Sumber Dana</label><input type="text" id="bgPemilikBayar" placeholder="mis. Kartu Minsa / Rekening PT" /></div>
+          <div><label class="meta-label">Link Invoice Meta</label><input type="url" id="bgBuktiInvoice" placeholder="https://drive.google.com/..." /></div>
+          <div><label class="meta-label">Campaign ID</label><input type="text" id="bgCampaignId" placeholder="ID kampanye Meta" /></div>
+          <div><label class="meta-label">Ad ID</label><input type="text" id="bgAdId" placeholder="ID iklan (opsional)" /></div>
+          <div style="grid-column:1/-1;color:var(--muted);font-size:.78rem;">Jangan masukkan nomor kartu lengkap, CVV, PIN, atau password. Simpan hanya identitas pemilik/sumber dana dan tautan bukti.</div>
+        </div>
+        <button class="btn" id="btnAddBudget" onclick="addBudgetLog()">+ Catat Pengeluaran</button>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">Log Pengeluaran Marketing</h2>
+          <select id="fltBgKegiatan" style="width:auto;" onchange="renderBudgetLog()">
+            <option value="ALL">Semua Kegiatan</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>ID Kegiatan</th>
+                <th>Kategori Biaya</th>
+                <th>Keterangan</th>
+                <th>Nominal</th>
+                <th>Metode</th>
+                <th>Status</th>
+                <th>Bukti</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="budgetTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div><h2 class="card-title">Atribusi Penjualan ke Sumber Marketing</h2><div class="card-desc">Catat satu baris untuk setiap order POS yang sumbernya dapat ditelusuri. Order ID harus sama persis dengan POS.</div></div></div>
+        <div class="form-grid">
+          <div><label class="meta-label">Tanggal Order</label><input type="date" id="afTanggal" /></div>
+          <div><label class="meta-label">Source ID</label><input type="text" id="afSourceId" placeholder="SRC-2027-0001" /></div>
+          <div><label class="meta-label">Order ID POS</label><input type="text" id="afOrderId" placeholder="ID transaksi POS" /></div>
+          <div><label class="meta-label">Sumber Trafik</label><select id="afSumber"><option>Meta Ads</option><option>Instagram Organik</option><option>WhatsApp</option><option>Pameran</option><option>Referral</option><option>B2B/Outbound</option><option>Lainnya</option></select></div>
+          <div><label class="meta-label">Kanal Closing</label><select id="afClosing"><option>POS</option><option>WhatsApp</option><option>Marketplace</option><option>Offline</option><option>B2B</option></select></div>
+          <div><label class="meta-label">ID Kegiatan</label><select id="afKegiatan"></select></div>
+          <div><label class="meta-label">Campaign ID</label><input type="text" id="afCampaignId" placeholder="Campaign ID" /></div>
+          <div><label class="meta-label">Ad ID</label><input type="text" id="afAdId" placeholder="Ad ID (opsional)" /></div>
+          <div><label class="meta-label">UTM Source / Kode WA</label><input type="text" id="afUtm" placeholder="utm_source / kode promo / kode WA" /></div>
+          <div><label class="meta-label">Jumlah Lead (opsional)</label><input type="number" min="0" id="afLeads" placeholder="0" /></div>
+          <div><label class="meta-label">Omzet Order (Rp)</label><input type="number" min="0" id="afOmzet" placeholder="mis. 250000" /></div>
+          <div><label class="meta-label">Metode Verifikasi Atribusi</label><select id="afMetode"><option>UTM</option><option>Tautan WhatsApp khusus</option><option>Kode promo</option><option>Konfirmasi admin</option></select></div>
+          <div><label class="meta-label">Status Verifikasi</label><select id="afStatus"><option>Menunggu Verifikasi</option><option>Verified</option></select></div>
+          <div style="grid-column:1/-1"><label class="meta-label">Catatan</label><input type="text" id="afCatatan" placeholder="Catatan sumber order / referensi pelanggan" /></div>
+        </div>
+        <button class="btn" id="btnAddAttribution" onclick="addAttribution()">+ Catat Atribusi Order</button>
+        <div class="kpi-grid" id="attributionSummary" style="margin-top:16px"></div>
+        <div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Source ID</th><th>Order ID POS</th><th>Sumber</th><th>Campaign / Ad ID</th><th>Omzet</th><th>Verifikasi</th><th>Aksi</th></tr></thead><tbody id="attributionTableBody"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: EVALUASI PDCA -->
+    <section id="panel-evaluasi" class="hidden">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Tambah Siklus Evaluasi PDCA</h2>
+            <div class="card-desc">Realisasi Omzet, Realisasi Budget, dan ROAS Aktual dihitung otomatis dari data periode yang sama.</div>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div>
+            <label class="meta-label">Periode Evaluasi</label>
+            <select id="evPeriode"></select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label class="meta-label">What Worked (Apa yang Berhasil)</label>
+            <textarea id="evWorked" placeholder="mis. Penawaran langsung ke instansi menghasilkan respon cepat..."></textarea>
+          </div>
+          <div>
+            <label class="meta-label">Bottleneck / Kendala</label>
+            <textarea id="evBottleneck" placeholder="mis. Pengiriman luar pulau masih mahal & konversi Moriloka lambat..."></textarea>
+          </div>
+          <div>
+            <label class="meta-label">Root Cause (Akar Masalah)</label>
+            <textarea id="evRoot" placeholder="mis. Edukasi camilan harian belum fokus pada 1 hook kuat..."></textarea>
+          </div>
+          <div>
+            <label class="meta-label">Strategi Baru / Pivot</label>
+            <textarea id="evStrategi" placeholder="mis. Fokus bundling 2 Moriloka + 1 Mama & perbanyak Reels resep..."></textarea>
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label class="meta-label">Aksi ke KontenPlan</label>
+            <input type="text" id="evAksi" placeholder="mis. Buat 3 Reels unboxing & 1 Carousel edukasi gluten-free untuk minggu depan" />
+          </div>
+        </div>
+        <div style="margin-top:10px;">
+          <button class="btn" id="btnAddEvaluasi" onclick="addEvaluasi()">+ Simpan Evaluasi PDCA</button>
+        </div>
+      </div>
+
+      <div id="evaluasiCardsContainer"></div>
+    </section>
+
+    <!-- TAB 6: STRATEGI & PROMPT AI -->
+    <section id="panel-prompt" class="hidden">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Generator Prompt AI Kompatibel kontenplan.html</h2>
+            <div class="card-desc">Otomatis menarik angka Dashboard, kegiatan yang sedang berjalan, kode WA (628114804300), dan hasil Evaluasi PDCA ke format <code>===KONTEN===</code> dan <code>===STORY===</code>.</div>
+          </div>
+          <button class="btn-copy" onclick="generateAiPrompt()">Refresh Prompt</button>
+        </div>
+        <textarea id="aiPromptOutput" style="min-height:360px;font-family:monospace;font-size:0.8rem;line-height:1.45;"></textarea>
+        <div class="row" style="margin-top:12px;">
+          <button class="btn btn-outline" onclick="copyText(document.getElementById('aiPromptOutput').value, 'Prompt AI')">Copy Prompt</button>
+          <button class="btn btn-gpt" onclick="copyAndOpen('https://chatgpt.com/', 'Prompt disalin! Membuka ChatGPT...')">Copy &amp; Buka ChatGPT</button>
+          <button class="btn btn-meta" onclick="copyAndOpen('https://www.meta.ai/', 'Prompt disalin! Membuka Meta AI...')">Copy &amp; Buka Meta AI</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL DETAIL KALENDER (YANG SEBELUMNYA BELUM ADA) -->
+  <div id="calendarDetailModal" class="calendar-detail hidden" onclick="if(event.target===this) closeCalendarDetail()">
+    <div class="calendar-detail-card" id="calendarDetailContent"></div>
+  </div>
+
+  <!-- MODAL PENGATURAN API & DIAGNOSA -->
+  <div id="apiConfigModal" class="hidden" style="position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:1000;padding:20px;overflow:auto;">
+    <div class="card" style="max-width:720px;margin:5vh auto;background:white;">
+      <div class="card-head"><h2 class="card-title">Pengaturan &amp; Tes Koneksi Google Apps Script</h2><button class="btn btn-outline" onclick="closeApiConfigModal()">Tutup</button></div>
+      <div style="margin-bottom:10px;">
+        <label class="meta-label">Web App URL (/exec)</label>
+        <input type="url" id="cfgApiUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+        <div class="card-desc">Pastikan deployment Apps Script diset ke <strong>Execute as: Me</strong> dan <strong>Who has access: Anyone</strong>, lalu klik <strong>Deploy New Version</strong> setiap kali mengubah kode Apps Script.</div>
+      </div>
+      <div id="apiDiagResult" class="card-desc" style="background:#F4F7F5;border:1px solid var(--border);border-radius:8px;padding:10px;margin-bottom:12px;white-space:pre-wrap;font-family:monospace;font-size:0.76rem;">Belum dites pada sesi ini.</div>
+      <div class="row" style="justify-content:space-between;">
+        <div class="row">
+          <button class="btn btn-outline" onclick="testApiConnectionNow()">Tes GET &amp; POST</button>
+          <button class="btn btn-outline" onclick="resetApiUrlOverride()">Reset URL Bawaan</button>
+        </div>
+        <div class="row">
+          <button class="btn btn-outline" onclick="closeApiConfigModal()">Batal</button>
+          <button class="btn" onclick="saveApiUrlOverride()">Simpan &amp; Hubungkan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL VERIFIKASI PASSWORD OWNER -->
+  <div id="ownerAuthModal" class="hidden" style="position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:1050;padding:20px;overflow:auto;">
+    <div class="card" style="max-width:460px;margin:10vh auto;background:white;">
+      <div class="card-head">
+        <h2 id="ownerAuthTitle" class="card-title">Verifikasi Password Owner</h2>
+        <button type="button" class="btn btn-outline" onclick="closeOwnerAuthModal()">Tutup</button>
+      </div>
+      <div id="ownerAuthDesc" class="card-desc" style="margin-bottom:10px;">Masukkan Password Owner untuk melanjutkan.</div>
+      <div style="margin-bottom:12px;">
+        <label class="meta-label">Password Owner</label>
+        <input type="password" id="ownerAuthInput" autocomplete="current-password" placeholder="Masukkan Password Owner" onkeydown="if(event.key==='Enter') confirmOwnerAuthModal()" />
+      </div>
+      <div class="row" style="justify-content:flex-end;">
+        <button type="button" class="btn btn-outline" onclick="closeOwnerAuthModal()">Batal</button>
+        <button type="button" class="btn" id="btnConfirmOwnerAuth" onclick="confirmOwnerAuthModal()">Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EDIT DATA -->
+  <div id="editModal" class="hidden" style="position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:1000;padding:20px;overflow:auto;">
+    <div class="card" style="max-width:820px;margin:5vh auto;background:white;">
+      <div class="card-head"><h2 id="editModalTitle" class="card-title">Edit Data</h2><button class="btn btn-outline" onclick="closeEditModal()">Tutup</button></div>
+      <div id="editFields" class="form-grid"></div>
+      <div class="row" style="justify-content:flex-end;margin-top:14px;"><button class="btn btn-outline" onclick="closeEditModal()">Batal</button><button class="btn" onclick="saveEditRecord()">Simpan Perubahan</button></div>
+    </div>
+  </div>
+  <div id="toast" class="toast">Tersimpan!</div>
+
+  <script>
+    const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbwIbsXppk9YkR83jP6hFDaVUYKnmOXxvXL3TbdRqK782O5ZZmIbBuF0H2yJuI6ePKgC9w/exec';
+    const API_URL_OVERRIDE_KEY = 'sasagu_mkt_api_url_override_v1';
+    function getEffectiveApiUrl() {
+      try {
+        const ov = (localStorage.getItem(API_URL_OVERRIDE_KEY) || '').trim();
+        return ov || DEFAULT_API_URL;
+      } catch {
+        return DEFAULT_API_URL;
+      }
+    }
+    let API_URL = getEffectiveApiUrl();
+    const SPREADSHEET_ID = '1Em6mUhhIOV5rYB7u8B7J3EyotwCV38omePBOYypSy-w';
+    const SPREADSHEET_URL = 'https://docs.google.com/spreadsheets/d/1Em6mUhhIOV5rYB7u8B7J3EyotwCV38omePBOYypSy-w/edit?gid=841054363#gid=841054363';
+    const WA_NUMBER = '628114804300';
+    const DEMO_STORAGE_KEY = 'sasagu_mkt_cmd_demo_v1';
+
+    let isDemoMode = false;
+    let selectedPeriod = '';
+    let editingRecord = null;
+    let db = {
+      config: [],
+      targetLini: [],
+      kegiatan: [],
+      kalenderNasional: [],
+      budgetLog: [],
+      evaluasi: [],
+      onlineFunnel: [],
+      rekonsiliasiMeta: []
+    };
+
+    const DEMO_DATA = {
+      config: [
+        { id: 'cfg1', key: 'target_omzet_2027', label: 'Target Omzet Tahunan', value: 780000000, catatan: 'Rata-rata Rp65 jt/bulan' },
+        { id: 'cfg2', key: 'budget_pct', label: 'Alokasi Budget Marketing (%)', value: 5, catatan: '5% dari target omzet' },
+        { id: 'cfg3', key: 'gross_margin_pct', label: 'Gross Margin (%)', value: 57.9, catatan: 'Dasar hitung Break-Even ROAS' },
+        { id: 'cfg4', key: 'kapasitas_bulanan', label: 'Kapasitas Produksi Bulanan', value: 5500, catatan: 'Unit/bulan rumah produksi Abepura' },
+        { id: 'cfg5', key: 'app_start_period', label: 'Bulan Awal Aplikasi', value: '2026-12', catatan: 'Bulan pertama periode aplikasi' }
+      ],
+      targetLini: [
+        { id: 'tl1', tahun: 2027, lini_produk: 'Sasagu Heritage', porsi_pct: 50, target_tahunan: 390000000, target_bulanan: 32500000, asp: 65000, kuota_bulanan: 500, kuota_mingguan: 125, catatan: 'Penghasil margin & hampers B2B' },
+        { id: 'tl2', tahun: 2027, lini_produk: 'Sasagu Moriloka', porsi_pct: 30, target_tahunan: 234000000, target_bulanan: 19500000, asp: 25000, kuota_bulanan: 780, kuota_mingguan: 195, catatan: 'Camilan harian & volume' },
+        { id: 'tl3', tahun: 2027, lini_produk: 'Sasagu Mama', porsi_pct: 20, target_tahunan: 156000000, target_bulanan: 13000000, asp: 25000, kuota_bulanan: 520, kuota_mingguan: 130, catatan: 'Tepung & premiks loyalitas dapur' }
+      ],
+      kegiatan: [
+        { id: 'kg1', id_kegiatan: 'MKT-01', periode: '2027-01', lini_produk: 'Sasagu Heritage', kategori: 'B2B/Penawaran', nama_kegiatan: 'Kirim Penawaran Hampers B2B & Instansi Jayapura', goals: 'Kunci 2-3 deal korporat/bank awal tahun', pic: 'Herlinda', status: 'Berjalan', target_kpi: 20, satuan_kpi: 'Kontak', realisasi_kpi: 8, estimasi_budget: 750000, target_omzet: 19500000, realisasi_omzet: 6500000, catatan: 'Fokus perbankan & kantor pemerintahan' },
+        { id: 'kg2', id_kegiatan: 'MKT-02', periode: '2027-01', lini_produk: 'Sasagu Heritage', kategori: 'Komunitas/Sampling', nama_kegiatan: 'Aktivasi Paket Kunjungan RS & Komunitas Lokal', goals: 'Penjualan hampers kunjungan RS rutin', pic: 'Minsa', status: 'Rencana', target_kpi: 50, satuan_kpi: 'Box', realisasi_kpi: 10, estimasi_budget: 500000, target_omzet: 6500000, realisasi_omzet: 1300000, catatan: 'Kolaborasi mitra lokal Jayapura' },
+        { id: 'kg3', id_kegiatan: 'MKT-03', periode: '2027-01', lini_produk: 'Sasagu Moriloka', kategori: 'Digital/Ads', nama_kegiatan: 'Meta Ads Awareness & Traffic WA Minsa', goals: 'Datangkan chat organik & trial Moriloka', pic: 'Minsa', status: 'Berjalan', target_kpi: 100, satuan_kpi: 'Chat WA', realisasi_kpi: 42, estimasi_budget: 1500000, target_omzet: 7500000, realisasi_omzet: 2250000, catatan: 'Target usia 25-45 th Papua & Jabodetabek' },
+        { id: 'kg4', id_kegiatan: 'MKT-04', periode: '2027-02', lini_produk: 'Sasagu Mama', kategori: 'Retensi/Promo', nama_kegiatan: 'Bundling Dapur & Camilan (2 Moriloka + 1 Mama)', goals: 'Naikkan AOV menjadi Rp65.000-70.000', pic: 'Minsa', status: 'Rencana', target_kpi: 120, satuan_kpi: 'Paket', realisasi_kpi: 0, estimasi_budget: 600000, target_omzet: 8400000, realisasi_omzet: 0, catatan: 'Dorong lewat Reels resep 3 menit' },
+        { id: 'kg5', id_kegiatan: 'MKT-05', periode: '2027-03', lini_produk: 'Sasagu Heritage', kategori: 'Pameran', nama_kegiatan: 'Pameran UMKM & Early Bird Hampers Ramadan', goals: 'Pre-order 200 box hampers sebelum Ramadan', pic: 'Herlinda', status: 'Rencana', target_kpi: 200, satuan_kpi: 'Box', realisasi_kpi: 0, estimasi_budget: 3500000, target_omzet: 26000000, realisasi_omzet: 0, catatan: 'Gratis kartu ucapan kustom min. 20 box' }
+      ],
+      budgetLog: [
+        { id: 'bl1', tanggal: '2027-01-05', id_kegiatan: 'MKT-01', kategori_biaya: 'Cetak Katalog/Tester', keterangan: 'Cetak 25 katalog hampers Heritage & tester box', nominal: 350000, metode_bayar: 'QRIS', bukti_link: '', status_verifikasi: 'Contoh Awal' },
+        { id: 'bl2', tanggal: '2027-01-10', id_kegiatan: 'MKT-03', kategori_biaya: 'Meta Ads', keterangan: 'Top-up iklan Instagram Reels minggu 1-2', nominal: 650000, metode_bayar: 'Transfer', bukti_link: '', status_verifikasi: 'Contoh Awal' }
+      ],
+      onlineFunnel: [
+        { id: 'af_demo_1', tanggal: '2027-02-05', periode: '2027-02', sumber_trafik: 'Meta Ads', kanal_closing: 'WA Minsa', id_kegiatan: 'MKT-07', ref_no_konten: '', kode_wa: '#MKT07', jumlah_lead: 25, jumlah_order: 1, omzet: 420000, catatan: 'Contoh awal; verifikasi terhadap Order ID POS sebelum dipakai untuk laporan.', source_id: 'SRC-DEMO-001', order_id: 'ORDER-DEMO-001', campaign_id: 'CMP-DEMO-001', ad_id: '', utm_source: '#MKT07', metode_atribusi: 'Kode WA', status_atribusi: 'Menunggu Verifikasi' }
+      ],
+      evaluasi: [
+        { id: 'ev1', periode: '2027-01', what_worked: 'Pendekatan langsung dengan katalog fisik ke bank & instansi cepat direspon.', bottleneck: 'Konversi iklan Moriloka dari chat WA ke transaksi masih perlu ditingkatkan.', root_cause: 'Belum ada penawaran bundling & skrip follow-up kedua di WA Minsa.', strategi_baru: 'Luncurkan paket bundling Rp65.000 & perkuat storytelling founder di @herlinda.sinaga.', aksi_kontenplan: 'Buat 3 Reels demo resep Sasagu Mama & 1 Carousel edukasi gluten-free vs tepung terigu.' }
+      ]
+    };
+
+    function escHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function buildKegiatanWa(k) {
+      const cleanId = String(k.id_kegiatan || '').replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
+      const kodeWa = k.kode_wa || (cleanId ? '#' + cleanId : '');
+      const text = kodeWa
+        ? `Halo Minsa! Saya tertarik info promo/produk SASAGU (${k.nama_kegiatan || k.lini_produk || ''}). [${kodeWa}]`
+        : 'Halo Minsa! Saya ingin pesan produk SASAGU.';
+      const url = k.wa_link || `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+      return { kodeWa, text, url };
+    }
+
+    function fmtRp(n) {
+      const val = Math.round(Number(n) || 0);
+      return 'Rp ' + val.toLocaleString('id-ID');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window._toastT);
+      window._toastT = setTimeout(() => { t.style.display = 'none'; }, 2400);
+    }
+
+    function setSyncStatus(txt) {
+      document.getElementById('syncStatus').textContent = txt;
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text || '').then(() => showToast(label + ' disalin!')).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text || '';
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(label + ' disalin!'); } catch { showToast('Gagal menyalin otomatis.'); }
+      document.body.removeChild(ta);
+    }
+
+    function copyAndOpen(url, msg) {
+      const txt = document.getElementById('aiPromptOutput').value;
+      copyText(txt, 'Prompt AI');
+      showToast(msg);
+      window.open(url, '_blank', 'noopener');
+    }
+
+    function switchTab(name) {
+      ['dashboard', 'kalender', 'kegiatan', 'budget', 'evaluasi', 'prompt'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('active', t === name);
+        document.getElementById('panel-' + t).classList.toggle('hidden', t !== name);
+      });
+      if (name === 'prompt') generateAiPrompt();
+      if (name === 'kalender') renderMarketingCalendar();
+    }
+
+    function getConfigVal(key, fallback) {
+      const found = db.config.find(c => String(c.key) === String(key));
+      if (!found || found.value === '' || found.value === null || found.value === undefined) return fallback;
+      const num = Number(found.value);
+      return isNaN(num) ? fallback : num;
+    }
+
+    function getConfigText(key, fallback='') { const x=db.config.find(c=>String(c.key)===key); return x && x.value ? String(x.value) : fallback; }
+    function monthLabel(p) { const [y,m]=p.split('-').map(Number); return new Date(y,m-1,1).toLocaleDateString('id-ID',{month:'long',year:'numeric'}); }
+    function monthRange(start,end) { const out=[]; let [y,m]=start.split('-').map(Number); const [ey,em]=end.split('-').map(Number); while(y<ey || (y===ey && m<=em)){out.push(`${y}-${String(m).padStart(2,'0')}`);m++;if(m===13){m=1;y++;}} return out; }
+    function getStartPeriod(){ return getConfigText('app_start_period','2026-12'); }
+    function getActivePeriod(){ const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`; }
+    function getSelectedKegiatan(){ return db.kegiatan.filter(k=>selectedPeriod==='ALL' || k.periode===selectedPeriod); }
+    function getSelectedBudget(){ return db.budgetLog.filter(b=>selectedPeriod==='ALL' || String(b.tanggal||'').slice(0,7)===selectedPeriod); }
+    function refreshPeriodControls(){
+      const start=getStartPeriod(); const allPeriods=[...new Set([...db.kegiatan.map(x=>x.periode),...db.budgetLog.map(x=>String(x.tanggal||'').slice(0,7)),...db.evaluasi.map(x=>x.periode),...(db.kalenderNasional||[]).map(x=>String(x.tanggal||'').slice(0,7))].filter(x=>/^\d{4}-\d{2}$/.test(x)))];
+      const futureDate=new Date(); futureDate.setMonth(futureDate.getMonth()+12); const futurePeriod=`${futureDate.getFullYear()}-${String(futureDate.getMonth()+1).padStart(2,'0')}`;
+      const end=[getActivePeriod(),futurePeriod,...allPeriods].sort().slice(-1)[0] || getActivePeriod();
+      const periods=monthRange(start,end>start?end:start); if(!periods.length) periods.push(getActivePeriod());
+      const global=document.getElementById('globalPeriod'); const old=selectedPeriod || getActivePeriod();
+      global.innerHTML='<option value="ALL">Semua Periode</option>'+periods.map(x=>`<option value="${x}">${monthLabel(x)}</option>`).join('');
+      selectedPeriod=periods.includes(old)?old:(periods.includes(getActivePeriod())?getActivePeriod():periods[periods.length-1]); global.value=selectedPeriod;
+      ['kgPeriode','evPeriode'].forEach(id=>{const el=document.getElementById(id);const v=el.value;el.innerHTML=periods.map(x=>`<option value="${x}">${monthLabel(x)}</option>`).join('');el.value=periods.includes(v)?v:selectedPeriod;});
+      document.getElementById('periodRangeHint').textContent=`Periode tersedia: ${monthLabel(start)} – ${monthLabel(periods[periods.length-1])}`;
+    }
+    function setGlobalPeriod(v){ selectedPeriod=v; document.getElementById('fltKgPeriode').value='ALL'; renderAll(); }
+
+    function getComputedSummary() {
+      const targetOmzet = getConfigVal('target_omzet_2027', 780000000);
+      const kegiatanPeriod = getSelectedKegiatan(); const budgetPeriod = getSelectedBudget();
+      const targetPeriod = selectedPeriod && selectedPeriod !== 'ALL' ? targetOmzet / 12 : targetOmzet;
+      const budgetPct = getConfigVal('budget_pct', 5);
+      const grossMarginPct = getConfigVal('gross_margin_pct', 57.9);
+      const kapasitas = getConfigVal('kapasitas_bulanan', 5500);
+
+      const paguBudget = targetPeriod * (budgetPct / 100);
+      const realisasiBudget = budgetPeriod.reduce((s, r) => s + (Number(r.nominal) || 0), 0);
+      const sisaBudget = paguBudget - realisasiBudget;
+      const serapanPct = paguBudget > 0 ? (realisasiBudget / paguBudget) * 100 : 0;
+
+      const realisasiOmzet = kegiatanPeriod.reduce((s, k) => s + (Number(k.realisasi_omzet) || 0), 0);
+      const omzetPct = targetPeriod > 0 ? (realisasiOmzet / targetPeriod) * 100 : 0;
+
+      const roasAktual = realisasiBudget > 0 ? (realisasiOmzet / realisasiBudget) : 0;
+      const beRoas = grossMarginPct > 0 ? (1 / (grossMarginPct / 100)) : 0;
+
+      return { targetOmzet, targetPeriod, budgetPct, grossMarginPct, kapasitas, paguBudget, realisasiBudget, sisaBudget, serapanPct, realisasiOmzet, omzetPct, roasAktual, beRoas };
+    }
+
+    function getRealisasiBudgetByKegiatan(idKegiatan) {
+      return getSelectedBudget()
+        .filter(b => String(b.id_kegiatan || '').trim() === String(idKegiatan || '').trim())
+        .reduce((s, b) => s + (Number(b.nominal) || 0), 0);
+    }
+
+    function saveDemoLocal() {
+      try { localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(db)); } catch {}
+    }
+
+    function loadDemoLocal() {
+      try {
+        const raw = localStorage.getItem(DEMO_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          db = {
+            config: parsed.config || DEMO_DATA.config,
+            targetLini: parsed.targetLini || DEMO_DATA.targetLini,
+            kegiatan: parsed.kegiatan || DEMO_DATA.kegiatan,
+            kalenderNasional: [],
+            budgetLog: parsed.budgetLog || DEMO_DATA.budgetLog,
+            evaluasi: parsed.evaluasi || DEMO_DATA.evaluasi,
+            onlineFunnel: parsed.onlineFunnel || DEMO_DATA.onlineFunnel
+          };
+          return;
+        }
+      } catch {}
+      db = JSON.parse(JSON.stringify(DEMO_DATA));
+      db.kalenderNasional = [];
+      saveDemoLocal();
+    }
+
+    function resetDemoData() {
+      db = JSON.parse(JSON.stringify(DEMO_DATA));
+      db.kalenderNasional = [];
+      saveDemoLocal();
+      renderAll();
+      showToast('Data demo di-reset!');
+    }
+
+    async function loadData() {
+      API_URL = getEffectiveApiUrl();
+      const placeholder = !API_URL || API_URL.includes('PASTE_URL');
+      if (placeholder) {
+        isDemoMode = true;
+        document.getElementById('demoBanner').classList.remove('hidden');
+        loadDemoLocal();
+        renderAll();
+        setSyncStatus(`Mode Demo Lokal (${db.kegiatan.length} kegiatan, ${db.budgetLog.length} transaksi)`);
+        return;
+      }
+
+      setSyncStatus('Memuat dari Google Sheets...');
+      try {
+        const url = API_URL + (API_URL.includes('?') ? '&' : '?') + 't=' + Date.now();
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const json = await res.json();
+        if (!json || json.status !== 'ok') {
+          throw new Error((json && json.message) || 'Respons Google Apps Script tidak valid.');
+        }
+        isDemoMode = false;
+        document.getElementById('demoBanner').classList.add('hidden');
+        const sheetLink = json.spreadsheet_url || (json.spreadsheet_id ? `https://docs.google.com/spreadsheets/d/${json.spreadsheet_id}/edit` : SPREADSHEET_URL);
+        if (sheetLink) setSheetUrlTarget(sheetLink);
+        db = {
+          config: json.config || [],
+          targetLini: json.targetLini || json.target || [],
+          kegiatan: json.kegiatan || [],
+          kalenderNasional: json.kalenderNasional || [],
+          budgetLog: json.budgetLog || json.budget || [],
+          evaluasi: json.evaluasi || [],
+          onlineFunnel: json.onlineFunnel || json.online_funnel || json.funnel || [],
+          rekonsiliasiMeta: json.rekonsiliasiMeta || json.rekonsiliasi_meta || []
+        };
+        renderAll();
+        const missingSheets = Array.isArray(json.missing_sheets) ? json.missing_sheets : [];
+        if (missingSheets.length) {
+          setSyncStatus(`Terhubung, tetapi tab belum tersedia: ${missingSheets.join(', ')}`);
+        } else {
+          setSyncStatus(`Tersinkron (${db.kegiatan.length} kegiatan, ${db.budgetLog.length} transaksi, ${db.onlineFunnel.length} atribusi, ${db.kalenderNasional.length} event nasional)`);
+        }
+      } catch (err) {
+        isDemoMode = true;
+        document.getElementById('demoBanner').classList.remove('hidden');
+        loadDemoLocal();
+        renderAll();
+        setSyncStatus('Gagal koneksi API: ' + (err && err.message ? err.message : 'periksa URL deployment dan izin Web App') + ' — data hanya tersimpan di browser.');
+      }
+    }
+
+    async function sendPost(payload) {
+      if (isDemoMode) {
+        if (payload.action === 'add' && payload.item) {
+          db[payload.type].unshift(payload.item);
+        } else if (payload.action === 'updateMulti' && payload.id && payload.fields) {
+          const idx = db[payload.type].findIndex(x => String(x.id) === String(payload.id));
+          if (idx !== -1) Object.assign(db[payload.type][idx], payload.fields);
+        } else if (payload.action === 'delete' && payload.id) {
+          db[payload.type] = db[payload.type].filter(x => String(x.id) !== String(payload.id));
+        }
+        saveDemoLocal();
+        return { ok: true, demo: true };
+      }
+
+      API_URL = getEffectiveApiUrl();
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const text = await res.text();
+      let json = null;
+      try { json = JSON.parse(text); } catch { throw new Error('Respons POST bukan JSON valid: ' + text.slice(0, 140)); }
+      if (!res.ok || !json || json.ok === false || json.status === 'error') throw new Error((json && (json.error || json.message)) || ('HTTP ' + res.status));
+      return json;
+    }
+
+    function renderAll() {
+      refreshPeriodControls();
+      renderDashboard();
+      updateKegiatanDropdowns();
+      renderKegiatan();
+      renderMarketingCalendar();
+      renderBudgetLog();
+      renderAttribution();
+      renderEvaluasi();
+      generateAiPrompt();
+    }
+
+    let calendarViewPeriod = '';
+    function getCalendarPeriod(){ return selectedPeriod && selectedPeriod!=='ALL' ? selectedPeriod : getActivePeriod(); }
+    function moveCalendarMonth(delta){ const p=getCalendarPeriod();let [y,m]=p.split('-').map(Number);m+=delta;if(m<1){m=12;y--}if(m>12){m=1;y++}const next=`${y}-${String(m).padStart(2,'0')}`;selectedPeriod=next;refreshPeriodControls();document.getElementById('globalPeriod').value=next;renderAll(); }
+    function goCalendarToday(){selectedPeriod=getActivePeriod();refreshPeriodControls();document.getElementById('globalPeriod').value=selectedPeriod;renderAll();}
+    function getPriorityClass(p){return ['P1','P2','P3'].includes(String(p||'').toUpperCase())?String(p).toLowerCase():'p3';}
+    function renderMarketingCalendar(){
+      const p=getCalendarPeriod();calendarViewPeriod=p;const [year,month]=p.split('-').map(Number);const first=new Date(year,month-1,1);const offset=(first.getDay()+6)%7;const start=new Date(year,month-1,1-offset);const names=['Sen','Sel','Rab','Kam','Jum','Sab','Min'];
+      document.getElementById('calendarMonthTitle').textContent=monthLabel(p);
+      const showInternal=document.getElementById('showInternalEvents')?.checked!==false;
+      const showNational=document.getElementById('showNationalEvents')?.checked!==false;
+      const allowedPriorities=['P1','P2','P3'].filter(x=>document.getElementById('show'+x)?.checked!==false);
+      const notice = document.getElementById('calendarNotice');
+      if (showNational && (!db.kalenderNasional || db.kalenderNasional.length === 0)) {
+        notice.innerHTML = `<div class="calendar-empty">Belum ada data <strong>Kalender_Nasional</strong> yang dimuat dari Google Sheets. Pastikan tab <code>Kalender_Nasional</code> sudah terisi (jalankan fungsi <code>setupKalenderNasional()</code> di Apps Script) dan aplikasi tidak sedang dalam Mode Demo Lokal.</div>`;
+      } else {
+        notice.innerHTML = '';
+      }
+      const internal=showInternal?db.kegiatan.filter(k=>k.periode===p && k.tanggal_kegiatan):[];
+      const national=showNational?(db.kalenderNasional||[]).filter(e=>String(e.tanggal||'').slice(0,7)===p && String(e.status||'Aktif').toLowerCase()!=='nonaktif' && allowedPriorities.includes(String(e.prioritas||'P3').toUpperCase())):[];
+      let html='<div class="calendar-grid">'+names.map(n=>`<div class="calendar-weekday">${n}</div>`).join('');
+      for(let i=0;i<42;i++){
+        const d=new Date(start);d.setDate(start.getDate()+i);const iso=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;const inMonth=d.getMonth()===month-1;const today=iso===new Date().toLocaleDateString('en-CA');
+        const dayInternal=internal.filter(k=>String(k.tanggal_kegiatan||'').slice(0,10)===iso);
+        const dayNational=national.filter(e=>String(e.tanggal||'').slice(0,10)===iso);
+        const items=[...dayInternal.map(k=>`<button class="calendar-event internal" onclick="openCalendarEvent('${escHtml(k.id)}')">${escHtml(k.nama_kegiatan||'Kegiatan')}<span class="event-meta">SASAGU · ${escHtml(k.status||'Rencana')}</span></button>`),...dayNational.map(e=>`<button class="calendar-event national" onclick="openNationalEvent('${escHtml(e.id)}')">${escHtml(e.nama_event||'Momentum nasional')}<span class="event-meta"><b class="priority-tag ${getPriorityClass(e.prioritas)}">${escHtml(e.prioritas||'P3')}</b>${escHtml(e.kategori||'Momentum')}</span></button>`)];
+        html+=`<div class="calendar-day ${inMonth?'':'other-month'} ${today?'today':''}"><div class="calendar-date">${d.getDate()}</div>${items.join('')}</div>`;
+      }
+      html+='</div>';document.getElementById('marketingCalendar').innerHTML=html;
+      const unscheduled=showInternal?db.kegiatan.filter(k=>k.periode===p&&!k.tanggal_kegiatan):[];
+      document.getElementById('calendarUnscheduled').innerHTML=unscheduled.length?unscheduled.map(k=>`<button onclick="openCalendarEvent('${escHtml(k.id)}')"><strong>${escHtml(k.nama_kegiatan||'-')}</strong><div class="card-desc">${escHtml(k.id_kegiatan||'')} · ${escHtml(k.status||'Rencana')} · PIC: ${escHtml(k.pic||'-')}</div></button>`).join(''):'<div class="card-desc">Tidak ada kegiatan internal yang menunggu penjadwalan.</div>';
+    }
+    function openCalendarEvent(id){
+      const k=db.kegiatan.find(x=>String(x.id)===String(id));if(!k)return;
+      const rows=[['Tanggal pelaksanaan',k.tanggal_kegiatan||'Belum dijadwalkan'],['Periode',k.periode||'-'],['Kategori / Lini',`${k.kategori||'-'} / ${k.lini_produk||'-'}`],['Tujuan',k.goals||'-'],['PIC',k.pic||'-'],['Status',k.status||'-'],['Target KPI',`${k.target_kpi||0} ${k.satuan_kpi||''}`],['Realisasi KPI',`${k.realisasi_kpi||0} ${k.satuan_kpi||''}`],['Estimasi budget',fmtRp(k.estimasi_budget||0)],['Target omzet',fmtRp(k.target_omzet||0)],['Catatan',k.catatan||'-']];
+      document.getElementById('calendarDetailContent').innerHTML=`<h3>${escHtml(k.nama_kegiatan||'Detail Kegiatan')}</h3><div class="card-desc" style="margin-bottom:10px">${escHtml(k.id_kegiatan||'')} · Kegiatan internal SASAGU</div>${rows.map(([a,b])=>`<div class="calendar-detail-row"><strong>${escHtml(a)}</strong>${escHtml(String(b))}</div>`).join('')}<div class="row" style="margin-top:14px;flex-wrap:wrap">${k.kontenplan_link?`<a class="btn" href="${escHtml(k.kontenplan_link)}" target="_blank" rel="noopener">Buka KontenPlan ↗</a>`:'<span class="card-desc">Link KontenPlan belum ditambahkan.</span>'}<button class="btn btn-outline" onclick="closeCalendarDetail();switchTab('kegiatan');openEditRecord('kegiatan','${escHtml(k.id)}')">Edit Kegiatan</button><button class="btn btn-outline" onclick="closeCalendarDetail()">Tutup</button></div>`;
+      document.getElementById('calendarDetailModal').classList.remove('hidden');
+    }
+    function openNationalEvent(id){
+      const e=(db.kalenderNasional||[]).find(x=>String(x.id)===String(id));if(!e)return;
+      const rows=[['Tanggal',e.tanggal||'-'],['Kategori',e.kategori||'-'],['Prioritas SASAGU',e.prioritas||'P3'],['Relevansi untuk SASAGU',e.relevansi||'Belum diisi'],['Target market',e.target_market||'Belum ditentukan'],['Ide momentum (opsional)',e.ide_momentum||'Tidak ada ide yang ditentukan'],['Sumber',e.sumber||'-']];
+      document.getElementById('calendarDetailContent').innerHTML=`<h3>${escHtml(e.nama_event||'Detail Momentum Nasional')}</h3><div class="card-desc" style="margin-bottom:10px">Momentum nasional · ${escHtml(e.status||'Aktif')}</div>${rows.map(([a,b])=>`<div class="calendar-detail-row"><strong>${escHtml(a)}</strong>${escHtml(String(b))}</div>`).join('')}<div class="row" style="margin-top:14px;flex-wrap:wrap"><span class="card-desc">Momentum ini hanya referensi. Buat kegiatan SASAGU terpisah jika diputuskan relevan.</span><button class="btn btn-outline" onclick="closeCalendarDetail()">Tutup</button></div>`;
+      document.getElementById('calendarDetailModal').classList.remove('hidden');
+    }
+    function closeCalendarDetail(){document.getElementById('calendarDetailModal').classList.add('hidden');}
+
+    function renderDashboard() {
+      const s = getComputedSummary();
+      document.getElementById('cfgTargetOmzet').value = s.targetOmzet;
+      document.getElementById('cfgBudgetPct').value = s.budgetPct;
+      document.getElementById('cfgGrossMargin').value = s.grossMarginPct;
+      document.getElementById('cfgKapasitas').value = s.kapasitas;
+      document.getElementById('cfgStartPeriod').value = getStartPeriod();
+
+      const roasStatus = s.realisasiBudget === 0 ? 'Belum ada biaya' : (s.roasAktual >= s.beRoas ? 'Profitable ✓' : 'Di bawah BEP');
+      document.getElementById('dashboardKpiGrid').innerHTML = `
+        <div class="kpi-card primary">
+          <div class="kpi-label">Target Omzet Tahunan</div>
+          <div class="kpi-value">${fmtRp(s.targetOmzet)}</div>
+          <div class="kpi-sub">~${fmtRp(s.targetPeriod / (selectedPeriod === 'ALL' ? 12 : 1))} / bulan</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Pagu Budget Periode (${s.budgetPct}%)</div>
+          <div class="kpi-value">${fmtRp(s.paguBudget)}</div>
+          <div class="kpi-sub">Batas aman periode terpilih</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Realisasi Budget</div>
+          <div class="kpi-value">${fmtRp(s.realisasiBudget)}</div>
+          <div class="kpi-sub">Serapan ${s.serapanPct.toFixed(1)}%</div>
+        </div>
+        <div class="kpi-card ${s.serapanPct > 85 ? 'danger' : s.serapanPct > 65 ? 'warn' : ''}">
+          <div class="kpi-label">Sisa Budget Realtime</div>
+          <div class="kpi-value">${fmtRp(s.sisaBudget)}</div>
+          <div class="progress-track"><div class="progress-fill" style="width:${Math.min(s.serapanPct,100)}%;background:${s.serapanPct>85?'#DC2626':s.serapanPct>65?'#D97706':'#13482A'};"></div></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Realisasi Omzet</div>
+          <div class="kpi-value">${fmtRp(s.realisasiOmzet)}</div>
+          <div class="kpi-sub">${s.omzetPct.toFixed(1)}% dari target tahunan</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">ROAS Aktual vs BEP</div>
+          <div class="kpi-value">${s.roasAktual.toFixed(2)}x <span style="font-size:0.78rem;font-weight:600;color:var(--muted);">/ ${s.beRoas.toFixed(2)}x</span></div>
+          <div class="kpi-sub">${escHtml(roasStatus)}</div>
+        </div>
+      `;
+
+      const liniList = db.targetLini.length ? db.targetLini : DEMO_DATA.targetLini;
+      document.getElementById('targetLiniBody').innerHTML = liniList.map(tl => {
+        const nama = tl.lini_produk || '';
+        const porsi = Number(tl.porsi_pct) || 0;
+        const asp = Number(tl.asp) || 1;
+        const tgtTahun = s.targetPeriod * (porsi / 100);
+        const tgtBulan = tgtTahun / 12;
+        const kuotaBln = Math.round(tgtBulan / asp);
+        const kuotaMgg = Math.round(kuotaBln / 4);
+        const realOmzet = getSelectedKegiatan()
+          .filter(k => String(k.lini_produk || '').toLowerCase() === String(nama).toLowerCase())
+          .reduce((sum, k) => sum + (Number(k.realisasi_omzet) || 0), 0);
+        const pct = tgtTahun > 0 ? Math.min(100, (realOmzet / tgtTahun) * 100) : 0;
+
+        return `
+          <tr>
+            <td><strong>${escHtml(nama)}</strong></td>
+            <td>${porsi}%</td>
+            <td>${fmtRp(asp)}</td>
+            <td>${fmtRp(tgtTahun)}</td>
+            <td>${fmtRp(tgtBulan)}</td>
+            <td>${kuotaBln.toLocaleString('id-ID')}</td>
+            <td>~${kuotaMgg.toLocaleString('id-ID')}</td>
+            <td><strong>${fmtRp(realOmzet)}</strong></td>
+            <td>
+              <div style="font-size:0.72rem;font-weight:700;color:var(--primary);">${pct.toFixed(1)}%</div>
+              <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const categories = ['B2B/Penawaran', 'Komunitas/Sampling', 'Digital/Ads', 'Retensi/Promo', 'Pameran'];
+      const catStats = categories.map(cat => {
+        const items = getSelectedKegiatan().filter(k => String(k.kategori) === cat);
+        const estBudget = items.reduce((sum, k) => sum + (Number(k.estimasi_budget) || 0), 0);
+        const realBudget = items.reduce((sum, k) => sum + getRealisasiBudgetByKegiatan(k.id_kegiatan), 0);
+        const realOmzet = items.reduce((sum, k) => sum + (Number(k.realisasi_omzet) || 0), 0);
+        return { cat, count: items.length, estBudget, realBudget, realOmzet };
+      });
+      const maxBar = Math.max(1, ...catStats.flatMap(c => [c.estBudget, c.realBudget, c.realOmzet]));
+
+      document.getElementById('kategoriSummaryContainer').innerHTML = catStats.map(c => `
+        <div class="cat-bar-item">
+          <div class="cat-bar-head">
+            <span>${escHtml(c.cat)} <span class="badge b-primary">${c.count} kegiatan</span></span>
+            <span style="font-size:0.76rem;color:var(--muted);">ROAS: ${c.realBudget > 0 ? (c.realOmzet / c.realBudget).toFixed(2) + 'x' : '-'}</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-tag">Est. Biaya</span>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.round((c.estBudget/maxBar)*100)}%;background:#9CA3AF;"></div></div>
+            <span class="bar-val">${fmtRp(c.estBudget)}</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-tag">Realisasi</span>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.round((c.realBudget/maxBar)*100)}%;background:#D97706;"></div></div>
+            <span class="bar-val">${fmtRp(c.realBudget)}</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-tag">Omzet</span>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.round((c.realOmzet/maxBar)*100)}%;background:#13482A;"></div></div>
+            <span class="bar-val">${fmtRp(c.realOmzet)}</span>
+          </div>
+        </div>
+      `).join('');
+      const target = s.targetPeriod || s.targetOmzet/12; const actual=s.realisasiOmzet; const max=Math.max(target,actual,1);
+      document.getElementById('omzetCompareChart').innerHTML=`<div style="display:grid;grid-template-columns:130px 1fr 110px;gap:10px;align-items:center;margin:10px 0;"><strong>Target</strong><div class="progress-track" style="height:18px"><div class="progress-fill" style="width:${target/max*100}%;background:#94A3B8"></div></div><strong>${fmtRp(target)}</strong><strong>Realisasi</strong><div class="progress-track" style="height:18px"><div class="progress-fill" style="width:${actual/max*100}%;background:#15803D"></div></div><strong>${fmtRp(actual)}</strong></div><div class="card-desc">Pencapaian ${target>0?(actual/target*100).toFixed(1):'0.0'}% · Selisih ${fmtRp(actual-target)}</div>`;
+    }
+
+    async function saveConfigParams() {
+      const btn = document.getElementById('btnSaveConfig');
+      btn.disabled = true;
+      const updates = [
+        { key: 'target_omzet_2027', value: Number(document.getElementById('cfgTargetOmzet').value) || 0 },
+        { key: 'budget_pct', value: Number(document.getElementById('cfgBudgetPct').value) || 0 },
+        { key: 'gross_margin_pct', value: Number(document.getElementById('cfgGrossMargin').value) || 0 },
+        { key: 'kapasitas_bulanan', value: Number(document.getElementById('cfgKapasitas').value) || 0 },
+        { key: 'app_start_period', value: document.getElementById('cfgStartPeriod').value }
+      ];
+
+      try {
+        for (const u of updates) {
+          const item = db.config.find(c => c.key === u.key);
+          if (item) {
+            await sendPost({ type: 'config', action: 'updateMulti', id: item.id, fields: { value: u.value }, adminPassword: document.getElementById('cfgAdminPassword').value });
+          } else {
+            await sendPost({ type: 'config', action: 'add', item: { id: 'cfg_' + u.key, key: u.key, label: u.key, value: u.value, catatan: '' }, adminPassword: document.getElementById('cfgAdminPassword').value });
+          }
+        }
+        document.getElementById('cfgAdminPassword').value='';
+        renderAll();
+        showToast('Parameter Config tersimpan!');
+      } catch (e) {
+        showToast('Gagal menyimpan Config: ' + (e.message || ''));
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function updateKegiatanDropdowns() {
+      const af = document.getElementById('afKegiatan');
+      if (af) { const prev=af.value; af.innerHTML='<option value="">Pilih kegiatan</option>'+db.kegiatan.map(k=>`<option value="${escHtml(k.id_kegiatan)}">${escHtml(k.id_kegiatan)} — ${escHtml(k.nama_kegiatan||'')}</option>`).join(''); af.value=prev; }
+      const periods = [...new Set(db.kegiatan.map(k => k.periode).filter(Boolean))].sort();
+      const fltP = document.getElementById('fltKgPeriode');
+      const curP = fltP.value;
+      fltP.innerHTML = '<option value="ALL">Semua Periode</option>' + periods.map(p => `<option value="${escHtml(p)}">${escHtml(p)}</option>`).join('');
+      if (periods.includes(curP)) fltP.value = curP;
+
+      const bgSel = document.getElementById('bgIdKegiatan');
+      const fltBg = document.getElementById('fltBgKegiatan');
+      const curBgFlt = fltBg.value;
+      const opts = db.kegiatan.map(k => `<option value="${escHtml(k.id_kegiatan)}">${escHtml(k.id_kegiatan)} — ${escHtml((k.nama_kegiatan || '').slice(0, 38))}</option>`).join('');
+      bgSel.innerHTML = opts || '<option value="UMUM">UMUM</option>';
+      fltBg.innerHTML = '<option value="ALL">Semua Kegiatan</option>' + db.kegiatan.map(k => `<option value="${escHtml(k.id_kegiatan)}">${escHtml(k.id_kegiatan)}</option>`).join('');
+      if (curBgFlt) fltBg.value = curBgFlt;
+    }
+
+    function renderKegiatan() {
+      const fp = document.getElementById('fltKgPeriode').value;
+      const fl = document.getElementById('fltKgLini').value;
+      const fk = document.getElementById('fltKgKategori').value;
+      const fs = document.getElementById('fltKgStatus').value;
+
+      const filtered = db.kegiatan.filter(k =>
+        (selectedPeriod === 'ALL' || k.periode === selectedPeriod) &&
+        (fp === 'ALL' || k.periode === fp) &&
+        (fl === 'ALL' || k.lini_produk === fl) &&
+        (fk === 'ALL' || k.kategori === fk) &&
+        (fs === 'ALL' || k.status === fs)
+      );
+
+      const box = document.getElementById('kegiatanCardsContainer');
+      if (!filtered.length) {
+        box.innerHTML = '<div class="card" style="grid-column:1/-1;color:var(--muted);">Belum ada kegiatan sesuai filter.</div>';
+        return;
+      }
+
+      box.innerHTML = filtered.map(k => {
+        const waInfo = buildKegiatanWa(k);
+        const tgtKpi = Number(k.target_kpi) || 0;
+        const realKpi = Number(k.realisasi_kpi) || 0;
+        const kpiPct = tgtKpi > 0 ? Math.min(100, (realKpi / tgtKpi) * 100) : 0;
+
+        const estBudget = Number(k.estimasi_budget) || 0;
+        const realBudget = getRealisasiBudgetByKegiatan(k.id_kegiatan);
+        const sisaBudget = estBudget - realBudget;
+        const realOmzet = Number(k.realisasi_omzet) || 0;
+        const roas = realBudget > 0 ? (realOmzet / realBudget) : 0;
+
+        return `
+          <div class="card" style="margin:0;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+              <div style="min-width:0;">
+                <span class="badge b-dark">${escHtml(k.id_kegiatan)}</span>
+                <span class="badge b-info">${escHtml(k.periode)}</span>
+                ${k.minggu ? `<span class="badge b-warn">${escHtml(k.minggu)}</span>` : ''}
+                ${k.kanal ? `<span class="badge b-purple">${escHtml(k.kanal)}</span>` : ''}
+                ${k.sub_kanal ? `<span class="badge b-ok">${escHtml(k.sub_kanal)}</span>` : ''}
+                <span class="badge b-primary">${escHtml(k.lini_produk)}</span>
+                <div style="font-weight:700;font-size:0.95rem;margin-top:5px;">${escHtml(k.nama_kegiatan)}</div>
+                <div style="font-size:0.78rem;color:var(--muted);margin-top:2px;"><strong>Goals:</strong> ${escHtml(k.goals || '-')} &bull; <strong>PIC:</strong> ${escHtml(k.pic || '-')}</div>
+                <div class="row" style="margin-top:6px;">
+                  ${waInfo.kodeWa ? `<span class="badge b-ok" style="margin:0;">WA: ${escHtml(waInfo.kodeWa)}</span>` : ''}
+                  <button type="button" class="btn-copy" onclick="copyText(${escHtml(JSON.stringify(waInfo.url))}, 'Link WA ${escHtml(k.id_kegiatan)}')">Copy Link WA</button>
+                  <a class="btn-copy" href="${escHtml(waInfo.url)}" target="_blank" rel="noopener">Tes WA</a>
+                </div>
+              </div>
+              <div class="row"><button class="btn btn-outline" onclick="openEditRecord('kegiatan','${escHtml(k.id)}')">Edit</button><button class="btn-danger" onclick="deleteRecord('kegiatan', '${escHtml(k.id)}')">Hapus</button></div>
+            </div>
+
+            <div class="kg-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <label class="meta-label" style="margin:0;">Status Kegiatan</label>
+                <select style="width:auto;padding:4px 8px;font-size:0.78rem;" onchange="updateKegiatanField('${escHtml(k.id)}','status',this.value)">
+                  ${['Rencana','Berjalan','Selesai'].map(st => `<option value="${st}" ${k.status===st?'selected':''}>${st}</option>`).join('')}
+                </select>
+              </div>
+
+              <div class="kg-mini-grid" style="margin-top:8px;">
+                <div>
+                  <label class="meta-label">Realisasi KPI (${escHtml(k.satuan_kpi || 'Unit')})</label>
+                  <input type="number" value="${escHtml(realKpi)}" onblur="updateKegiatanField('${escHtml(k.id)}','realisasi_kpi',Number(this.value)||0)" />
+                </div>
+                <div>
+                  <label class="meta-label">Target KPI</label>
+                  <div style="padding:8px 10px;background:#fff;border:1px solid var(--border);border-radius:8px;font-size:0.84rem;font-weight:700;">${tgtKpi} ${escHtml(k.satuan_kpi || '')}</div>
+                </div>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:0.72rem;font-weight:700;margin-top:6px;">
+                <span>Progres KPI</span>
+                <span style="color:var(--primary);">${kpiPct.toFixed(1)}%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:${kpiPct}%;"></div></div>
+
+              <div class="kg-mini-grid" style="margin-top:10px;padding-top:8px;border-top:1px dashed #c2dacb;">
+                <div>
+                  <div class="kg-stat-label">Estimasi Budget</div>
+                  <div class="kg-stat-val">${fmtRp(estBudget)}</div>
+                </div>
+                <div>
+                  <div class="kg-stat-label">Realisasi Budget (Log)</div>
+                  <div class="kg-stat-val" style="color:${realBudget > estBudget && estBudget > 0 ? '#B91C1C' : '#92400E'};">${fmtRp(realBudget)}</div>
+                </div>
+                <div>
+                  <div class="kg-stat-label">Sisa Budget</div>
+                  <div class="kg-stat-val" style="color:${sisaBudget < 0 ? '#B91C1C' : '#065F46'};">${fmtRp(sisaBudget)}</div>
+                </div>
+                <div>
+                  <div class="kg-stat-label">ROAS Aktual</div>
+                  <div class="kg-stat-val" style="color:var(--primary);">${realBudget > 0 ? roas.toFixed(2) + 'x' : '-'}</div>
+                </div>
+              </div>
+
+              <div class="kg-mini-grid" style="margin-top:8px;">
+                <div>
+                  <label class="meta-label">Realisasi Omzet (Rp)</label>
+                  <input type="number" value="${escHtml(realOmzet)}" onblur="updateKegiatanField('${escHtml(k.id)}','realisasi_omzet',Number(this.value)||0)" />
+                </div>
+                <div>
+                  <label class="meta-label">Target Omzet</label>
+                  <div style="padding:8px 10px;background:#fff;border:1px solid var(--border);border-radius:8px;font-size:0.84rem;font-weight:700;">${fmtRp(k.target_omzet)}</div>
+                </div>
+              </div>
+            </div>
+            ${k.catatan ? `<div style="font-size:0.75rem;color:var(--muted);margin-top:8px;"><strong>Catatan:</strong> ${escHtml(k.catatan)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    const KPI_GUIDE = {
+      Reach: { desc: 'Jumlah akun unik yang dijangkau.', example: '10.000', unit: 'Akun' },
+      Engagement: { desc: 'Jumlah interaksi konten, seperti suka, komentar, simpan, dan bagikan.', example: '500', unit: 'Interaksi' },
+      Leads: { desc: 'Jumlah calon pelanggan yang diperoleh.', example: '50', unit: 'Leads' },
+      Penjualan: { desc: 'Jumlah transaksi yang dihasilkan.', example: '100', unit: 'Transaksi' },
+      Omzet: { desc: 'Nilai penjualan yang ditargetkan.', example: '5.000.000', unit: 'Rupiah (Rp)' },
+      Followers: { desc: 'Pertambahan pengikut selama periode kegiatan.', example: '200', unit: 'Followers' }
+    };
+    function updateKpiUnit() {
+      const type = document.getElementById('kgJenisKpi');
+      const unitInput = document.getElementById('kgSatuanKpi');
+      if (!type || !unitInput) return;
+      const guide = KPI_GUIDE[type.value] || KPI_GUIDE.Reach;
+      unitInput.value = guide.unit;
+      const title = document.getElementById('kgKpiHelpTitle');
+      const desc = document.getElementById('kgKpiHelpDesc');
+      const example = document.getElementById('kgKpiHelpExample');
+      const unit = document.getElementById('kgKpiHelpUnit');
+      if (title) title.textContent = type.value;
+      if (desc) desc.textContent = guide.desc;
+      if (example) example.textContent = guide.example;
+      if (unit) unit.textContent = guide.unit;
+      const target = document.getElementById('kgTargetKpi');
+      if (target) target.placeholder = 'mis. ' + guide.example;
+    }
+    function toggleKpiHelp() {
+      const panel = document.getElementById('kgKpiHelp');
+      if (panel) panel.classList.toggle('hidden');
+    }
+
+    const KANAL_SUBKANAL_MAP = {
+      'Digital & Sosial Media': [
+        'Instagram (@sasagu.id)',
+        'Instagram (@herlinda.sinaga)',
+        'Meta Ads',
+        'TikTok',
+        'Marketplace / Web'
+      ],
+      'WhatsApp & Direct Sales': [
+        'WA Minsa',
+        'Broadcast / Katalog WA',
+        'Follow-up Leads'
+      ],
+      'B2B & Instansi': [
+        'Bank & Instansi',
+        'Perusahaan / Korporat',
+        'Sekolah / Kampus / RS'
+      ],
+      'Offline, Komunitas & Event': [
+        'Pameran / Bazar',
+        'Sampling Komunitas',
+        'Toko / Mitra Lokal',
+        'POS / Langsung'
+      ]
+    };
+
+    function toggleCustomMingguInput() {
+      const sel = document.getElementById('kgMinggu');
+      const inp = document.getElementById('kgMingguCustom');
+      if (!sel || !inp) return;
+      inp.classList.toggle('hidden', sel.value !== '');
+    }
+
+    function toggleCustomSubKanalInput() {
+      const sel = document.getElementById('kgSubKanal');
+      const inp = document.getElementById('kgSubKanalCustom');
+      if (!sel || !inp) return;
+      inp.classList.toggle('hidden', sel.value !== '');
+    }
+
+    function syncSubKanalOptions(preferredVal = '') {
+      const kanalEl = document.getElementById('kgKanal');
+      const kanalCustomEl = document.getElementById('kgKanalCustom');
+      const subEl = document.getElementById('kgSubKanal');
+      if (!kanalEl || !subEl) return;
+      const kanal = kanalEl.value;
+      if (kanalCustomEl) {
+        kanalCustomEl.classList.toggle('hidden', kanal !== '');
+      }
+      const list = kanal ? (KANAL_SUBKANAL_MAP[kanal] || []) : [];
+      const current = preferredVal || subEl.value;
+      subEl.innerHTML = `<option value="">-- Kosong / Isi Manual --</option>` + list.map(opt => `<option value="${escHtml(opt)}">${escHtml(opt)}</option>`).join('');
+      if (current && list.includes(current)) {
+        subEl.value = current;
+      } else {
+        subEl.value = '';
+      }
+      toggleCustomSubKanalInput();
+    }
+
+    function computeMingguLabel(dateStr, periodeStr) {
+      if (dateStr) {
+        const parts = String(dateStr).slice(0, 10).split('-').map(Number);
+        if (parts.length === 3 && !parts.some(isNaN)) {
+          const w = Math.min(5, Math.max(1, Math.ceil(parts[2] / 7)));
+          return 'Minggu ' + w;
+        }
+      }
+      return 'Minggu 1';
+    }
+
+    function computeDefaultKanal(kategori, lini) {
+      const k = String(kategori || '').toLowerCase();
+      if (k.includes('b2b')) return 'B2B & Instansi';
+      if (k.includes('digital') || k.includes('ads')) return 'Digital & Sosial Media';
+      if (k.includes('pameran') || k.includes('komunitas') || k.includes('sampling')) return 'Offline, Komunitas & Event';
+      if (k.includes('retensi') || k.includes('promo')) return 'WhatsApp & Direct Sales';
+      return 'Offline, Komunitas & Event';
+    }
+
+    function computeDefaultSubKanal(kategori, lini, sumber) {
+      const s = String(sumber || '').toLowerCase();
+      if (s.includes('meta')) return 'Meta Ads';
+      if (s.includes('instagram')) return 'Instagram (@sasagu.id)';
+      if (s.includes('tiktok')) return 'TikTok';
+      if (s.includes('marketplace') || s.includes('web')) return 'Marketplace / Web';
+      if (s.includes('whatsapp') || s.includes('wa')) return 'WA Minsa';
+      if (s.includes('b2b') || s.includes('outbound')) return 'Bank & Instansi';
+      if (s.includes('pameran') || s.includes('bazar')) return 'Pameran / Bazar';
+      if (s.includes('pos')) return 'POS / Langsung';
+      if (s.includes('referral')) return 'Follow-up Leads';
+
+      const k = String(kategori || '').toLowerCase();
+      if (k.includes('b2b')) return 'Bank & Instansi';
+      if (k.includes('digital') || k.includes('ads')) return 'Meta Ads';
+      if (k.includes('pameran')) return 'Pameran / Bazar';
+      if (k.includes('retensi') || k.includes('promo')) return 'Broadcast / Katalog WA';
+      return 'Sampling Komunitas';
+    }
+
+    async function addKegiatan() {
+      if (isDemoMode) {
+        showToast('BELUM TERSINKRON: kegiatan tidak dikirim ke Google Sheets. Periksa status koneksi/API terlebih dahulu.');
+        return;
+      }
+      const nama = document.getElementById('kgNama').value.trim();
+      if (!nama) return showToast('Nama kegiatan wajib diisi!');
+      const nextNum = db.kegiatan.length + 1;
+      const idKg = document.getElementById('kgId').value.trim() || `MKT-${String(nextNum).padStart(2, '0')}`;
+
+      const item = {
+        id: 'kg_' + Date.now(),
+        id_kegiatan: idKg,
+        periode: document.getElementById('kgPeriode').value,
+        minggu: (document.getElementById('kgMinggu').value || document.getElementById('kgMingguCustom').value || '').trim(),
+        kanal: (document.getElementById('kgKanal').value || document.getElementById('kgKanalCustom').value || '').trim(),
+        sub_kanal: (document.getElementById('kgSubKanal').value || document.getElementById('kgSubKanalCustom').value || '').trim(),
+        tanggal_kegiatan: document.getElementById('kgTanggalKegiatan').value,
+        kontenplan_link: document.getElementById('kgKontenplanLink').value.trim(),
+        lini_produk: document.getElementById('kgLini').value,
+        kategori: document.getElementById('kgKategori').value,
+        nama_kegiatan: nama,
+        goals: document.getElementById('kgGoals').value.trim(),
+        pic: document.getElementById('kgPic').value.trim() || '-',
+        status: document.getElementById('kgStatus').value,
+        jenis_kpi: document.getElementById('kgJenisKpi').value,
+        target_kpi: Number(document.getElementById('kgTargetKpi').value) || 0,
+        satuan_kpi: document.getElementById('kgSatuanKpi').value.trim() || 'Unit',
+        realisasi_kpi: 0,
+        estimasi_budget: Number(document.getElementById('kgEstBudget').value) || 0,
+        target_omzet: Number(document.getElementById('kgTargetOmzet').value) || 0,
+        realisasi_omzet: 0,
+        catatan: document.getElementById('kgCatatan').value.trim()
+      };
+
+      const btn = document.getElementById('btnAddKegiatan');
+      btn.disabled = true;
+      try {
+        await sendPost({ type: 'kegiatan', action: 'add', item });
+        document.getElementById('kgJenisKpi').value = 'Reach';
+        updateKpiUnit();
+    syncSubKanalOptions();
+        ['kgId','kgNama','kgGoals','kgPic','kgTargetKpi','kgEstBudget','kgTargetOmzet','kgCatatan','kgTanggalKegiatan','kgKontenplanLink'].forEach(id => document.getElementById(id).value = '');
+        document.getElementById('kgMinggu').value = '';
+        document.getElementById('kgMingguCustom').value = '';
+        document.getElementById('kgKanal').value = '';
+        document.getElementById('kgKanalCustom').value = '';
+        document.getElementById('kgSubKanalCustom').value = '';
+        toggleCustomMingguInput();
+        syncSubKanalOptions();
+        if (!isDemoMode) await loadData(); else renderAll();
+        showToast('Kegiatan baru tersimpan!');
+      } catch (err) {
+        showToast('Gagal menyimpan kegiatan: ' + (err && err.message ? err.message : 'periksa deployment/API'));
+        setSyncStatus('Gagal menyimpan KegiatanKPI: ' + (err && err.message ? err.message : 'respons API tidak valid'));
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function updateKegiatanField(id, field, value) {
+      const idx = db.kegiatan.findIndex(x => String(x.id) === String(id));
+      if (idx !== -1 && db.kegiatan[idx][field] === value) return;
+      if (idx !== -1) db.kegiatan[idx][field] = value;
+
+      try {
+        const fields = {}; fields[field] = value;
+        await sendPost({ type: 'kegiatan', action: 'updateMulti', id, fields });
+        renderAll();
+        showToast('Data kegiatan diperbarui!');
+      } catch {
+        showToast('Gagal memperbarui kegiatan.');
+      }
+    }
+
+    function renderBudgetLog() {
+      const s = getComputedSummary();
+      const warnBox = document.getElementById('budgetWarningBox');
+      if (s.serapanPct > 80) {
+        warnBox.classList.remove('hidden');
+        warnBox.textContent = `Peringatan Budget: Serapan biaya marketing sudah mencapai ${s.serapanPct.toFixed(1)}% dari pagu tahunan (${fmtRp(s.paguBudget)}). Tinjau ulang pengeluaran sebelum menambah iklan atau sewa booth baru.`;
+      } else {
+        warnBox.classList.add('hidden');
+      }
+
+      document.getElementById('budgetSummaryGrid').innerHTML = `
+        <div class="kpi-card primary">
+          <div class="kpi-label">Pagu Budget Periode</div>
+          <div class="kpi-value">${fmtRp(s.paguBudget)}</div>
+          <div class="kpi-sub">${s.budgetPct}% dari target omzet</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Total Terpakai</div>
+          <div class="kpi-value">${fmtRp(s.realisasiBudget)}</div>
+          <div class="kpi-sub">Serapan ${s.serapanPct.toFixed(1)}%</div>
+        </div>
+        <div class="kpi-card ${s.serapanPct > 80 ? 'danger' : ''}">
+          <div class="kpi-label">Sisa Budget Realtime</div>
+          <div class="kpi-value">${fmtRp(s.sisaBudget)}</div>
+          <div class="progress-track"><div class="progress-fill" style="width:${Math.min(s.serapanPct,100)}%;background:${s.serapanPct>80?'#DC2626':'#13482A'};"></div></div>
+        </div>
+      `;
+
+      const flt = document.getElementById('fltBgKegiatan').value;
+      const list = getSelectedBudget().filter(b => flt === 'ALL' || b.id_kegiatan === flt);
+      const tbody = document.getElementById('budgetTableBody');
+
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="9" style="color:var(--muted);">Belum ada transaksi pengeluaran.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = list.map(b => {
+        const paymentLink = /^https?:\/\//i.test(String(b.bukti_pembayaran || b.bukti_link || '').trim())
+          ? `<a class="btn-copy" href="${escHtml(b.bukti_pembayaran || b.bukti_link)}" target="_blank" rel="noopener">Bayar</a>` : '';
+        const invoiceLink = /^https?:\/\//i.test(String(b.bukti_invoice || '').trim())
+          ? `<a class="btn-copy" href="${escHtml(b.bukti_invoice)}" target="_blank" rel="noopener">Invoice</a>` : '';
+        const link = paymentLink || invoiceLink ? `${invoiceLink} ${paymentLink}` : '<span style="color:var(--muted);font-size:0.75rem;">-</span>';
+        const badgeCls = b.status_verifikasi === 'Verified' ? 'b-ok' : b.status_verifikasi === 'Contoh Awal' ? 'b-warn' : 'b-info';
+        return `
+          <tr>
+            <td>${escHtml(b.tanggal)}</td>
+            <td><span class="badge b-dark">${escHtml(b.id_kegiatan)}</span></td>
+            <td>${escHtml(b.kategori_biaya)}</td>
+            <td>${escHtml(b.keterangan)}${b.nomor_invoice?`<div style="font-size:.72rem;color:var(--muted)">Invoice: ${escHtml(b.nomor_invoice)}</div>`:''}${b.pemilik_pembayaran?`<div style="font-size:.72rem;color:var(--muted)">Dana: ${escHtml(b.pemilik_pembayaran)}</div>`:''}</td>
+            <td><strong>${fmtRp(b.nominal)}</strong></td>
+            <td>${escHtml(b.metode_bayar)}</td>
+            <td><span class="badge ${badgeCls}">${escHtml(b.status_verifikasi)}</span></td>
+            <td>${link}</td>
+            <td><div class="row"><button class="btn btn-outline" onclick="openEditRecord('budgetLog','${escHtml(b.id)}')">Edit</button><button class="btn-danger" onclick="deleteRecord('budgetLog', '${escHtml(b.id)}')">Hapus</button></div></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function addBudgetLog() {
+      const tanggal = document.getElementById('bgTanggal').value;
+      const nominal = Number(document.getElementById('bgNominal').value) || 0;
+      const ket = document.getElementById('bgKeterangan').value.trim();
+      if (!tanggal || nominal <= 0 || !ket) return showToast('Isi Tanggal, Nominal (>0), dan Keterangan!');
+
+      const item = {
+        id: 'bl_' + Date.now(),
+        tanggal,
+        id_kegiatan: document.getElementById('bgIdKegiatan').value || 'UMUM',
+        kategori_biaya: document.getElementById('bgKategori').value,
+        keterangan: ket,
+        nominal,
+        metode_bayar: document.getElementById('bgMetode').value,
+        bukti_link: document.getElementById('bgBukti').value.trim(),
+        status_verifikasi: document.getElementById('bgStatus').value,
+        nomor_invoice: document.getElementById('bgNomorInvoice').value.trim(),
+        periode_tagihan: document.getElementById('bgPeriodeTagihan').value.trim(),
+        akun_iklan: document.getElementById('bgAkunIklan').value.trim(),
+        pemilik_pembayaran: document.getElementById('bgPemilikBayar').value.trim(),
+        bukti_invoice: document.getElementById('bgBuktiInvoice').value.trim(),
+        bukti_pembayaran: document.getElementById('bgBukti').value.trim(),
+        campaign_id: document.getElementById('bgCampaignId').value.trim(),
+        ad_id: document.getElementById('bgAdId').value.trim()
+      };
+
+      const btn = document.getElementById('btnAddBudget');
+      btn.disabled = true;
+      try {
+        await sendPost({ type: 'budgetLog', action: 'add', item });
+        ['bgNominal','bgKeterangan','bgBukti','bgNomorInvoice','bgPeriodeTagihan','bgAkunIklan','bgPemilikBayar','bgBuktiInvoice','bgCampaignId','bgAdId'].forEach(id => document.getElementById(id).value = '');
+        if (!isDemoMode) await loadData(); else renderAll();
+        showToast('Pengeluaran tercatat! Sisa budget diperbarui.');
+      } catch {
+        showToast('Gagal mencatat pengeluaran.');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function renderAttribution() {
+      const rows = db.onlineFunnel || [];
+      const periodRows = rows.filter(x => selectedPeriod === 'ALL' || String(x.tanggal || '').slice(0,7) === selectedPeriod);
+      const verifiedMeta = periodRows.filter(x => String(x.sumber_trafik||'').toLowerCase().includes('meta') && x.status_atribusi === 'Verified');
+      const omzetMeta = verifiedMeta.reduce((a,x)=>a+(Number(x.omzet)||0),0);
+      const ordersMeta = verifiedMeta.reduce((a,x)=>a+(Number(x.jumlah_order)||0),0);
+      const spendMeta = getSelectedBudget().filter(x => x.kategori_biaya === 'Meta Ads').reduce((a,x)=>a+(Number(x.nominal)||0),0);
+      const roasMeta = spendMeta > 0 ? omzetMeta/spendMeta : 0;
+      const kpi=document.getElementById('attributionSummary');
+      if(kpi) kpi.innerHTML=`<div class="kpi-card"><div class="kpi-label">Omzet Teratribusi Meta Ads</div><div class="kpi-value">${fmtRp(omzetMeta)}</div><div class="kpi-sub">Hanya order berstatus Verified</div></div><div class="kpi-card"><div class="kpi-label">Order Meta Ads</div><div class="kpi-value">${ordersMeta}</div><div class="kpi-sub">Order yang dicatat di funnel</div></div><div class="kpi-card"><div class="kpi-label">ROAS Meta (tercatat)</div><div class="kpi-value">${spendMeta>0?roasMeta.toFixed(2)+'x':'-'}</div><div class="kpi-sub">Omzet teratribusi ÷ biaya Meta Ads</div></div>`;
+      const body=document.getElementById('attributionTableBody');
+      if(!body)return;
+      body.innerHTML=periodRows.length?periodRows.map(x=>`<tr><td>${escHtml(x.tanggal||'')}</td><td>${escHtml(x.source_id||'-')}</td><td>${escHtml(x.order_id||'-')}</td><td>${escHtml(x.sumber_trafik||'')}</td><td>${escHtml(x.campaign_id||'-')}<div style="font-size:.72rem;color:var(--muted)">${escHtml(x.ad_id||'')}</div></td><td><strong>${fmtRp(x.omzet)}</strong></td><td>${escHtml(x.status_atribusi||'Menunggu Verifikasi')}<div style="font-size:.72rem;color:var(--muted)">${escHtml(x.metode_atribusi||'')}</div></td><td><button class="btn btn-outline" onclick="openEditRecord('onlineFunnel','${escHtml(x.id)}')">Edit</button> <button class="btn-danger" onclick="deleteRecord('onlineFunnel','${escHtml(x.id)}')">Hapus</button></td></tr>`).join(''):'<tr><td colspan="8" style="color:var(--muted)">Belum ada atribusi order pada periode ini.</td></tr>';
+    }
+
+    async function addAttribution() {
+      const tanggal=document.getElementById('afTanggal').value;
+      const source=document.getElementById('afSourceId').value.trim();
+      const order=document.getElementById('afOrderId').value.trim();
+      const omzet=Number(document.getElementById('afOmzet').value)||0;
+      if(!tanggal||!source||!order||omzet<=0) return showToast('Isi Tanggal, Source ID, Order ID POS, dan Omzet (>0).');
+      if((db.onlineFunnel||[]).some(x=>String(x.order_id||'').trim()===order)) return showToast('Order ID sudah tercatat. Periksa agar tidak terjadi duplikasi.');
+      const sumberVal=document.getElementById('afSumber').value;
+      const closingVal=document.getElementById('afClosing').value;
+      const item={id:'af_'+Date.now(),tanggal,periode:tanggal.slice(0,7),minggu:computeMingguLabel(tanggal,tanggal.slice(0,7)),kanal:computeDefaultKanal(sumberVal+' '+closingVal,''),sub_kanal:computeDefaultSubKanal(closingVal,'',sumberVal),sumber_trafik:sumberVal,kanal_closing:document.getElementById('afClosing').value,id_kegiatan:document.getElementById('afKegiatan').value,ref_no_konten:'',kode_wa:document.getElementById('afUtm').value.trim(),jumlah_lead:Number(document.getElementById('afLeads').value)||0,jumlah_order:1,omzet,catatan:document.getElementById('afCatatan').value.trim(),source_id:source,order_id:order,campaign_id:document.getElementById('afCampaignId').value.trim(),ad_id:document.getElementById('afAdId').value.trim(),utm_source:document.getElementById('afUtm').value.trim(),metode_atribusi:document.getElementById('afMetode').value,status_atribusi:document.getElementById('afStatus').value};
+      const btn=document.getElementById('btnAddAttribution');btn.disabled=true;
+      try { await sendPost({type:'onlineFunnel',action:'add',item}); if(!db.onlineFunnel)db.onlineFunnel=[]; if(!db.onlineFunnel.some(x=>String(x.id)===String(item.id)))db.onlineFunnel.unshift(item); if(isDemoMode)saveDemoLocal(); ['afTanggal','afSourceId','afOrderId','afCampaignId','afAdId','afUtm','afLeads','afOmzet','afCatatan'].forEach(id=>document.getElementById(id).value=''); renderAttribution(); showToast('Atribusi order tercatat. Pastikan Order ID cocok dengan POS.'); }
+      catch(e){showToast('Gagal menyimpan atribusi. Periksa dukungan sheet OnlineFunnel pada Apps Script.');}
+      finally{btn.disabled=false;}
+    }
+
+    function getAutoMetricsForPeriode(periode) {
+      let kList = [], bList = [];
+      if (periode === 'Q1-2027') {
+        const months = ['2027-01', '2027-02', '2027-03'];
+        kList = db.kegiatan.filter(k => months.includes(k.periode));
+        bList = db.budgetLog.filter(b => months.some(m => String(b.tanggal || '').startsWith(m)));
+      } else if (periode === 'Q2-2027') {
+        const months = ['2027-04', '2027-05', '2027-06'];
+        kList = db.kegiatan.filter(k => months.includes(k.periode));
+        bList = db.budgetLog.filter(b => months.some(m => String(b.tanggal || '').startsWith(m)));
+      } else {
+        kList = db.kegiatan.filter(k => k.periode === periode);
+        bList = db.budgetLog.filter(b => String(b.tanggal || '').startsWith(periode));
+      }
+      const omzet = kList.reduce((s, k) => s + (Number(k.realisasi_omzet) || 0), 0);
+      const budget = bList.reduce((s, b) => s + (Number(b.nominal) || 0), 0);
+      const roas = budget > 0 ? (omzet / budget) : 0;
+      return { omzet, budget, roas };
+    }
+
+    function renderEvaluasi() {
+      const box = document.getElementById('evaluasiCardsContainer');
+      if (!db.evaluasi.length) {
+        box.innerHTML = '<div class="card" style="color:var(--muted);">Belum ada catatan Evaluasi PDCA.</div>';
+        return;
+      }
+
+      const evalList=db.evaluasi.filter(ev=>selectedPeriod==='ALL' || ev.periode===selectedPeriod);
+      if (!evalList.length) { box.innerHTML='<div class="card" style="color:var(--muted);">Belum ada evaluasi pada periode ini.</div>'; return; }
+      box.innerHTML = evalList.map(ev => {
+        const m = getAutoMetricsForPeriode(ev.periode);
+        return `
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <span class="badge b-dark">${escHtml(ev.periode)}</span>
+                <span class="badge b-ok">Omzet: ${fmtRp(m.omzet)}</span>
+                <span class="badge b-warn">Budget: ${fmtRp(m.budget)}</span>
+                <span class="badge b-info">ROAS: ${m.budget > 0 ? m.roas.toFixed(2) + 'x' : '-'}</span>
+              </div>
+              <div class="row"><button class="btn btn-outline" onclick="openEditRecord('evaluasi','${escHtml(ev.id)}')">Edit</button><button class="btn-danger" onclick="deleteRecord('evaluasi', '${escHtml(ev.id)}')">Hapus</button></div>
+            </div>
+            <div class="grid-2">
+              <div>
+                <label class="meta-label">What Worked</label>
+                <textarea onblur="updateEvaluasiField('${escHtml(ev.id)}','what_worked',this.value)">${escHtml(ev.what_worked || '')}</textarea>
+              </div>
+              <div>
+                <label class="meta-label">Bottleneck / Kendala</label>
+                <textarea onblur="updateEvaluasiField('${escHtml(ev.id)}','bottleneck',this.value)">${escHtml(ev.bottleneck || '')}</textarea>
+              </div>
+              <div>
+                <label class="meta-label">Root Cause</label>
+                <textarea onblur="updateEvaluasiField('${escHtml(ev.id)}','root_cause',this.value)">${escHtml(ev.root_cause || '')}</textarea>
+              </div>
+              <div>
+                <label class="meta-label">Strategi Baru / Pivot</label>
+                <textarea onblur="updateEvaluasiField('${escHtml(ev.id)}','strategi_baru',this.value)">${escHtml(ev.strategi_baru || '')}</textarea>
+              </div>
+              <div style="grid-column: 1 / -1;">
+                <label class="meta-label">Aksi ke KontenPlan</label>
+                <input type="text" value="${escHtml(ev.aksi_kontenplan || '')}" onblur="updateEvaluasiField('${escHtml(ev.id)}','aksi_kontenplan',this.value)" />
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function addEvaluasi() {
+      const periode = document.getElementById('evPeriode').value;
+      const item = {
+        id: 'ev_' + Date.now(),
+        periode,
+        what_worked: document.getElementById('evWorked').value.trim(),
+        bottleneck: document.getElementById('evBottleneck').value.trim(),
+        root_cause: document.getElementById('evRoot').value.trim(),
+        strategi_baru: document.getElementById('evStrategi').value.trim(),
+        aksi_kontenplan: document.getElementById('evAksi').value.trim()
+      };
+
+      const btn = document.getElementById('btnAddEvaluasi');
+      btn.disabled = true;
+      try {
+        await sendPost({ type: 'evaluasi', action: 'add', item });
+        ['evWorked','evBottleneck','evRoot','evStrategi','evAksi'].forEach(id => document.getElementById(id).value = '');
+        if (!isDemoMode) await loadData(); else renderAll();
+        showToast('Evaluasi PDCA tersimpan!');
+      } catch {
+        showToast('Gagal menyimpan evaluasi.');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function updateEvaluasiField(id, field, value) {
+      const idx = db.evaluasi.findIndex(x => String(x.id) === String(id));
+      if (idx !== -1 && db.evaluasi[idx][field] === value) return;
+      if (idx !== -1) db.evaluasi[idx][field] = value;
+
+      try {
+        const fields = {}; fields[field] = value;
+        await sendPost({ type: 'evaluasi', action: 'updateMulti', id, fields });
+        generateAiPrompt();
+        showToast('Evaluasi diperbarui!');
+      } catch {
+        showToast('Gagal memperbarui evaluasi.');
+      }
+    }
+
+    const EDIT_FIELDS={
+      kegiatan:['id_kegiatan','periode','minggu','kanal','sub_kanal','tanggal_kegiatan','kontenplan_link','jenis_kpi','lini_produk','kategori','nama_kegiatan','goals','pic','status','target_kpi','satuan_kpi','realisasi_kpi','estimasi_budget','target_omzet','realisasi_omzet','catatan'],
+      budgetLog:['tanggal','id_kegiatan','kategori_biaya','keterangan','nominal','metode_bayar','bukti_link','status_verifikasi','nomor_invoice','periode_tagihan','akun_iklan','pemilik_pembayaran','bukti_invoice','bukti_pembayaran','campaign_id','ad_id'],
+      onlineFunnel:['tanggal','periode','minggu','kanal','sub_kanal','sumber_trafik','kanal_closing','id_kegiatan','kode_wa','jumlah_lead','jumlah_order','omzet','catatan','source_id','order_id','campaign_id','ad_id','utm_source','metode_atribusi','status_atribusi'],
+      evaluasi:['periode','what_worked','bottleneck','root_cause','strategi_baru','aksi_kontenplan']
+    };
+    function openEditRecord(type,id){ const rec=(db[type]||[]).find(x=>String(x.id)===String(id)); if(!rec)return; editingRecord={type,id}; document.getElementById('editModalTitle').textContent='Edit '+({kegiatan:'Kegiatan & KPI',budgetLog:'Transaksi Budget',onlineFunnel:'Atribusi Penjualan',evaluasi:'Evaluasi PDCA'}[type]);
+      document.getElementById('editFields').innerHTML=EDIT_FIELDS[type].map(f=>{const val=rec[f]??'';const numeric=['target_kpi','realisasi_kpi','estimasi_budget','target_omzet','realisasi_omzet','nominal','jumlah_lead','jumlah_order','omzet'].includes(f);const date=['tanggal','tanggal_kegiatan'].includes(f);const url=f==='kontenplan_link';const month=f==='periode';const wide=['nama_kegiatan','goals','catatan','kontenplan_link','keterangan','what_worked','bottleneck','root_cause','strategi_baru','aksi_kontenplan','bukti_link','bukti_invoice','bukti_pembayaran','periode_tagihan','akun_iklan','pemilik_pembayaran','nomor_invoice','campaign_id','ad_id'].includes(f);return `<div style="${wide?'grid-column:1/-1;':''}"><label class="meta-label">${f.replaceAll('_',' ')}</label><input data-edit-field="${f}" type="${numeric?'number':date?'date':url?'url':month?'month':'text'}" value="${escHtml(val)}" /></div>`}).join('');document.getElementById('editModal').classList.remove('hidden'); }
+    function closeEditModal(){document.getElementById('editModal').classList.add('hidden');editingRecord=null;}
+    async function saveEditRecord(){if(!editingRecord)return;const fields={};document.querySelectorAll('[data-edit-field]').forEach(el=>{const f=el.dataset.editField;fields[f]=el.type==='number'?Number(el.value)||0:el.value;});try{const r=await sendPost({type:editingRecord.type,action:'updateMulti',id:editingRecord.id,fields});if(r && r.ok===false)throw new Error(r.error||'Gagal menyimpan');const row=db[editingRecord.type].find(x=>String(x.id)===String(editingRecord.id));if(row)Object.assign(row,fields);closeEditModal();renderAll();showToast('Perubahan berhasil disimpan ke database.');}catch(e){showToast('Gagal menyimpan: '+(e.message||'periksa koneksi/API'));}}
+
+    async function deleteRecord(type, id) {
+      if (!confirm('Hapus data ini?')) return;
+      try {
+        await sendPost({ type, action: 'delete', id });
+        if (!isDemoMode) await loadData(); else renderAll();
+        showToast('Data dihapus.');
+      } catch {
+        showToast('Gagal menghapus data.');
+      }
+    }
+
+    function generateAiPrompt() {
+      const s = getComputedSummary();
+      const aktif = getSelectedKegiatan().filter(k => k.status === 'Berjalan' || k.status === 'Rencana').slice(0, 6);
+      const kgLines = aktif.length
+        ? aktif.map(k => {
+            const wa = buildKegiatanWa(k);
+            return `- [${k.id_kegiatan}] (${k.periode} | ${k.lini_produk}) ${k.nama_kegiatan} — Kode WA: ${wa.kodeWa} — KPI: ${k.realisasi_kpi}/${k.target_kpi} ${k.satuan_kpi}, Omzet: ${fmtRp(k.realisasi_omzet)}/${fmtRp(k.target_omzet)}`;
+          }).join('\n')
+        : '- Belum ada kegiatan aktif.';
+
+      const ev = db.evaluasi.find(e=>selectedPeriod==='ALL' || e.periode===selectedPeriod);
+      const evText = ev
+        ? `Periode ${ev.periode}:\n- What Worked: ${ev.what_worked || '-'}\n- Bottleneck: ${ev.bottleneck || '-'}\n- Root Cause: ${ev.root_cause || '-'}\n- Strategi Baru: ${ev.strategi_baru || '-'}\n- Aksi KontenPlan: ${ev.aksi_kontenplan || '-'}`
+        : '- Belum ada catatan evaluasi PDCA.';
+
+      const prompt = `Kamu adalah Strategist Konten Instagram untuk SASAGU (Inovator pangan modern berbasis sagu Papua yang enak, inovatif, gluten free, serta bernilai bagi 30+ petani dan hutan sagu Sentani-Keerom).
+Brand Promise (Atap Bangunan): "Sagu Papua, Gaya Hidup Masa Depan."
+
+RINGKASAN DASHBOARD MARKETING PERIODE ${selectedPeriod === 'ALL' ? 'SEMUA PERIODE' : selectedPeriod} (REALTIME):
+- Target Omzet Tahunan: ${fmtRp(s.targetOmzet)} | Realisasi: ${fmtRp(s.realisasiOmzet)} (${s.omzetPct.toFixed(1)}%)
+- Pagu Budget: ${fmtRp(s.paguBudget)} | Terpakai: ${fmtRp(s.realisasiBudget)} | Sisa Budget: ${fmtRp(s.sisaBudget)}
+- ROAS Aktual: ${s.roasAktual.toFixed(2)}x vs Break-Even ROAS: ${s.beRoas.toFixed(2)}x
+- No WA Tujuan: ${WA_NUMBER}
+
+KEGIATAN MARKETING YANG SEDANG BERJALAN / RENCANA:
+${kgLines}
+
+HASIL EVALUASI PDCA TERAKHIR:
+${evText}
+
+TUGAS:
+Susun rencana konten Instagram siklus berikutnya (minimal 3 Reels, 1 Carousel, dan 5 Instagram Stories) yang LANGSUNG mendukung pencapaian KPI kegiatan di atas serta mengeksekusi strategi baru hasil evaluasi PDCA.
+Distribusi Akun: @sasagu.id (identitas brand, produk, edukasi, dampak) | @herlinda.sinaga (perspektif founder, perjalanan bisnis, kepemimpinan).
+
+ATURAN FORMAT OUTPUT MUTLAK (AGAR LANGSUNG RAPI DI APLIKASI KONTENPLAN.HTML):
+1. Keluarkan hasil HANYA dalam teks polos — DILARANG memakai tanda backslash (\\) di akhir baris, DILARANG menulis \\# untuk hashtag, dan DILARANG menebalkan label.
+2. Letakkan SEMUA blok ===KONTEN=== di bagian atas, lalu SEMUA blok ===STORY=== di bagian bawah.
+3. NO_KONTEN wajib angka saja. STATUS wajib Draft. TGL_RENCANA & TANGGAL wajib YYYY-MM-DD. JAM_TAYANG wajib HH:MM.
+
+===KONTEN===
+NO_KONTEN: [angka saja]
+HEADER: [Contoh: REELS 1 — 24 DESEMBER]
+PILAR: [Salah satu dari 4 Pilar Brand: Papua Sagu Identity / Modern & Delicious Innovation / Premium & Gift-Worthy / People & Forest Impact]
+FORMAT: [Reels atau Carousel]
+JUDUL: [Judul singkat]
+HOOK: [Hook 0-3 detik / Cover Carousel]
+ALUR:
+[Alur cerita Reels atau isi tiap Slide Carousel]
+VISUAL:
+[Arahan visual/shot]
+CTA: [Satu CTA utama]
+SEO: [Keyword dipisah koma]
+AKUN: [@sasagu.id / @herlinda.sinaga / @herlinda.sinaga + @sasagu.id]
+TGL_RENCANA: [YYYY-MM-DD]
+JAM_TAYANG: [HH:MM]
+TGL_EKSEKUSI:
+PRODUK: [Nama produk terkait]
+LINK_ASET:
+STATUS: Draft
+ID_KEGIATAN: [contoh: MKT-03]
+WA_TEXT: [opsional teks pembuka WA ke ${WA_NUMBER}]
+CAPTION:
+[Caption lengkap siap posting + hashtag]
+
+===STORY===
+TANGGAL: [YYYY-MM-DD]
+IDE: [Ide singkat Story]
+CTA: [KOMEN / SHARE / BELI / POLLING]
+AKUN: [@sasagu.id / @herlinda.sinaga]
+STATUS: Draft
+ID_KEGIATAN: [contoh: MKT-03]
+WA_TEXT: [opsional teks pembuka WA ke ${WA_NUMBER}]
+TEKS_LAYAR:
+[Teks siap copy-paste di layar Stories]`;
+
+      document.getElementById('aiPromptOutput').value = prompt;
+    }
+
+    let pendingProtectedAction = null;
+    let verifiedAdminPassword = '';
+
+    function getCurrentSheetUrl() {
+      const btn = document.getElementById('openSheetBtn');
+      const attrUrl = btn && btn.dataset ? btn.dataset.sheetUrl : '';
+      return attrUrl || SPREADSHEET_URL;
+    }
+
+    function setSheetUrlTarget(url) {
+      const btn = document.getElementById('openSheetBtn');
+      if (btn && url) {
+        btn.dataset.sheetUrl = url;
+      }
+    }
+
+    function requestProtectedAction(actionType) {
+      pendingProtectedAction = actionType;
+      const cfgPwEl = document.getElementById('cfgAdminPassword');
+      const typedCfgPw = cfgPwEl ? cfgPwEl.value.trim() : '';
+      const candidatePw = verifiedAdminPassword || typedCfgPw;
+
+      if (candidatePw) {
+        executeProtectedAction(actionType, candidatePw);
+        return;
+      }
+
+      const titleEl = document.getElementById('ownerAuthTitle');
+      const descEl = document.getElementById('ownerAuthDesc');
+      const inputEl = document.getElementById('ownerAuthInput');
+      if (actionType === 'sheet') {
+        titleEl.textContent = 'Password untuk Buka Google Sheet';
+        descEl.textContent = 'Masukkan Password Owner yang sama seperti di Config untuk membuka Google Sheet.';
+      } else {
+        titleEl.textContent = 'Password untuk Pengaturan API';
+        descEl.textContent = 'Masukkan Password Owner yang sama seperti di Config untuk membuka Pengaturan API.';
+      }
+      inputEl.value = '';
+      document.getElementById('ownerAuthModal').classList.remove('hidden');
+      setTimeout(() => inputEl.focus(), 50);
+    }
+
+    function closeOwnerAuthModal() {
+      pendingProtectedAction = null;
+      document.getElementById('ownerAuthModal').classList.add('hidden');
+    }
+
+    async function verifyOwnerPasswordWithServer(pw) {
+      if (!pw) return { ok: false, error: 'Password Owner wajib diisi.' };
+      const apiUrl = getEffectiveApiUrl();
+      if (!apiUrl || apiUrl.includes('PASTE_URL')) {
+        return { ok: false, error: 'API_URL belum dikonfigurasi untuk memverifikasi Password Owner.' };
+      }
+      try {
+        const res = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ type: 'auth', action: 'verifyPassword', adminPassword: pw })
+        });
+        const text = await res.text();
+        let json = null;
+        try { json = JSON.parse(text); } catch {
+          return { ok: false, error: 'Respons verifikasi tidak valid. Pastikan Apps Script mendukung pengecekan password.' };
+        }
+        if (res.ok && json && json.ok === true) {
+          return { ok: true };
+        }
+        return { ok: false, error: (json && (json.error || json.message)) || 'Password Owner salah.' };
+      } catch (err) {
+        return { ok: false, error: 'Gagal menghubungi server verifikasi password: ' + (err && err.message ? err.message : String(err)) };
+      }
+    }
+
+    async function executeProtectedAction(actionType, pw) {
+      const btn = document.getElementById('btnConfirmOwnerAuth');
+      if (btn) btn.disabled = true;
+      try {
+        const check = await verifyOwnerPasswordWithServer(pw);
+        if (!check.ok) {
+          showToast(check.error || 'Password Owner salah.');
+          return;
+        }
+        verifiedAdminPassword = pw;
+        const cfgPwEl = document.getElementById('cfgAdminPassword');
+        if (cfgPwEl && !cfgPwEl.value) cfgPwEl.value = pw;
+
+        document.getElementById('ownerAuthModal').classList.add('hidden');
+        pendingProtectedAction = null;
+
+        if (actionType === 'sheet') {
+          const url = getCurrentSheetUrl();
+          window.open(url, '_blank', 'noopener');
+        } else if (actionType === 'api') {
+          openApiConfigModalInternal();
+        }
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    function confirmOwnerAuthModal() {
+      const pw = (document.getElementById('ownerAuthInput').value || '').trim();
+      if (!pw) {
+        showToast('Masukkan Password Owner terlebih dahulu.');
+        return;
+      }
+      executeProtectedAction(pendingProtectedAction, pw);
+    }
+
+    function openApiConfigModal() {
+      requestProtectedAction('api');
+    }
+
+    function openApiConfigModalInternal() {
+      document.getElementById('cfgApiUrlInput').value = getEffectiveApiUrl();
+      document.getElementById('apiDiagResult').textContent = 'URL aktif: ' + getEffectiveApiUrl() + '\nStatus saat ini: ' + (isDemoMode ? 'Mode Demo Lokal (belum terhubung ke Sheets)' : 'Tersinkron ke Google Sheets');
+      document.getElementById('apiConfigModal').classList.remove('hidden');
+    }
+    function closeApiConfigModal() {
+      document.getElementById('apiConfigModal').classList.add('hidden');
+    }
+    function saveApiUrlOverride() {
+      const val = document.getElementById('cfgApiUrlInput').value.trim();
+      try {
+        if (val) localStorage.setItem(API_URL_OVERRIDE_KEY, val);
+        else localStorage.removeItem(API_URL_OVERRIDE_KEY);
+      } catch {}
+      closeApiConfigModal();
+      loadData();
+    }
+    function resetApiUrlOverride() {
+      try { localStorage.removeItem(API_URL_OVERRIDE_KEY); } catch {}
+      document.getElementById('cfgApiUrlInput').value = DEFAULT_API_URL;
+      showToast('URL dikembalikan ke bawaan.');
+    }
+    async function testApiConnectionNow() {
+      const urlToTest = document.getElementById('cfgApiUrlInput').value.trim() || DEFAULT_API_URL;
+      const box = document.getElementById('apiDiagResult');
+      box.textContent = 'Menguji koneksi GET ke:\n' + urlToTest + ' ...';
+      try {
+        const getUrl = urlToTest + (urlToTest.includes('?') ? '&' : '?') + 't=' + Date.now();
+        const res = await fetch(getUrl);
+        const raw = await res.text();
+        let parsed = null;
+        try { parsed = JSON.parse(raw); } catch {}
+        if (!parsed) {
+          box.textContent = 'GAGAL (Bukan JSON - kemungkinan belum deploy Public/Anyone atau halaman HTML login/error):\nHTTP ' + res.status + '\nCuplikan: ' + raw.slice(0, 300);
+          return;
+        }
+        box.textContent = 'GET BERHASIL!\nStatus JSON: ' + JSON.stringify({
+          status: parsed.status,
+          spreadsheet_name: parsed.spreadsheet_name,
+          missing_sheets: parsed.missing_sheets,
+          kegiatan_count: (parsed.kegiatan || []).length,
+          budget_count: (parsed.budget || parsed.budgetLog || []).length
+        }, null, 2);
+      } catch (err) {
+        box.textContent = 'GAGAL FETCH:\n' + (err && err.message ? err.message : String(err)) + '\nCek: 1) Apakah Web App sudah di-deploy sebagai Anyone? 2) Apakah ada blokir jaringan/ekstensi browser?';
+      }
+    }
+
+    document.getElementById('bgTanggal').value = new Date().toISOString().slice(0, 10);
+    loadData();
+    updateKpiUnit();
+  </script>
+</body>
+</html>
