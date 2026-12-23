@@ -1,8 +1,0 @@
-{
-  "name": "wa-ai-agent",
-  "version": "1.0.0",
-  "description": "Agen AI customer service WhatsApp menggunakan Gemini API, dideploy di Vercel",
-  "dependencies": {
-    "axios": "^1.7.2"
-  }
-}
