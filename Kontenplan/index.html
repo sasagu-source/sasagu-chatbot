@@ -122,6 +122,12 @@
     .modal-title { font-size: 1rem; font-weight: 700; color: var(--primary); margin: 0 0 6px; }
     .modal-desc { font-size: 0.8rem; color: var(--muted); margin: 0 0 12px; }
     .modal-error { font-size: 0.78rem; color: #B91C1C; margin-top: 6px; min-height: 16px; }
+    .goal-progress { height: 14px; background: var(--primary-light); border-radius: 999px; overflow: hidden; margin: 10px 0 6px; }
+    .goal-progress-bar { height: 100%; background: var(--primary); border-radius: 999px; }
+    .goal-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    .goal-table th, .goal-table td { border-bottom: 1px solid var(--border); padding: 7px 6px; text-align: left; vertical-align: top; }
+    .goal-table input { max-width: 130px; }
+    .goal-badge { display: inline-block; background: var(--primary-light); color: var(--primary); border-radius: 999px; padding: 2px 9px; font-size: 0.72rem; font-weight: 700; }
   </style>
 </head>
 <body>
@@ -142,6 +148,7 @@
       <button id="tabContent" class="tab-btn" onclick="switchTab('content')">Reels & Carousel</button>
       <button id="tabStories" class="tab-btn" onclick="switchTab('stories')">Instagram Stories</button>
       <button id="tabPlanner" class="tab-btn" onclick="switchTab('planner')">Perencanaan (AI)</button>
+      <button id="tabGoal" class="tab-btn" onclick="switchTab('goal')">Goal 2027</button>
     </div>
 
     <!-- PANEL 1: KALENDER GABUNGAN -->
@@ -248,6 +255,11 @@
       </div>
 
       <div id="boardStories" class="grid"></div>
+    </div>
+
+    <!-- PANEL 5: GOAL 2027 -->
+    <div id="panelGoal" class="hidden">
+      <div id="boardGoal"></div>
     </div>
 
     <!-- PANEL 4: PERENCANAAN (AI) -->
@@ -377,7 +389,7 @@
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbwOjcnITG9HsDpcaFewPwHuUYLkXUxvNDgehNSNKNhopWNnc2084gCCRgs5hYo-idxhwg/exec';
     const WA_NUMBER = '628114804300';
-    const MKT_API_URL = 'https://script.google.com/macros/s/AKfycbwIbsXppk9YkR83jP6hFDaVUYKnmOXxvXL3TbdRqK782O5ZZmIbBuF0H2yJuI6ePKgC9w/exec';
+    const MKT_API_URL = 'https://script.google.com/macros/s/AKfycbw2aFL8LdQs4BDnrVvlGMqJJF_fHhOFYq3P6kLE2crD6e1Tu8eufZxYRrVJJPbKpRL4/exec';
 
     const DAFTAR_AKUN = [
       '@sasagu.id',
@@ -427,6 +439,7 @@
 
     let contentItems = [];
     let storyItems = [];
+    let goalItems = [];
     let mktKegiatanList = [];
     let selectedWinIds = new Set();
     const now = new Date();
@@ -492,8 +505,7 @@
       const cur = String(selectedVal || '').trim();
       const opts = mktKegiatanList.map(k => {
         const id = String(k.id_kegiatan || '').trim();
-        const statusTag = k.status ? `[${k.status}] ` : '';
-        const label = `${id} — ${statusTag}${(k.nama_kegiatan || '').slice(0, 32)}`;
+        const label = `${id} — ${(k.nama_kegiatan || '').slice(0, 32)}`;
         return `<option value="${escHtml(id)}" ${cur === id ? 'selected' : ''}>${escHtml(label)}</option>`;
       });
       if (cur && !mktKegiatanList.some(k => String(k.id_kegiatan || '').trim() === cur)) {
@@ -565,13 +577,14 @@
     }
 
     function switchTab(tab) {
-      ['calendar', 'content', 'stories', 'planner'].forEach(t => {
+      ['calendar', 'content', 'stories', 'planner', 'goal'].forEach(t => {
         const cap = t.charAt(0).toUpperCase() + t.slice(1);
         document.getElementById('tab' + cap).classList.toggle('active', tab === t);
         document.getElementById('panel' + cap).classList.toggle('hidden', tab !== t);
       });
       if (tab === 'calendar') renderCalendar();
       if (tab === 'planner') renderPlannerWinningList();
+      if (tab === 'goal') renderGoal();
     }
 
     function toggleDiag(forceOpen) {
@@ -840,16 +853,10 @@
 
     async function loadKegiatanRef() {
       try {
-        const sep = MKT_API_URL.includes('?') ? '&' : '?';
-        const url = `${MKT_API_URL}${sep}action=logbook_status&t=${Date.now()}`;
+        const url = MKT_API_URL + (MKT_API_URL.includes('?') ? '&' : '?') + 't=' + Date.now();
         const res = await fetch(url);
         const json = await res.json();
-        mktKegiatanList = Array.isArray(json.items)
-          ? json.items
-          : (Array.isArray(json.kegiatan) ? json.kegiatan : []);
-        if (typeof updateFilters === 'function') updateFilters();
-        if (typeof renderContent === 'function') renderContent();
-        if (typeof renderStories === 'function') renderStories();
+        mktKegiatanList = json.kegiatan || [];
       } catch {
         mktKegiatanList = [];
       }
@@ -863,9 +870,10 @@
         const json = await res.json();
         contentItems = json.content || json.items || [];
         storyItems = json.stories || [];
+        goalItems = json.goal || [];
         updateFilters();
         renderAll();
-        setSyncStatus(`Tersinkron (${contentItems.length} konten, ${storyItems.length} stories, ${mktKegiatanList.length} kegiatan)`);
+        setSyncStatus(`Tersinkron (${contentItems.length} konten, ${storyItems.length} stories, ${goalItems.length} goal, ${mktKegiatanList.length} kegiatan)`);
       } catch (err) {
         setSyncStatus('Gagal memuat data. Cek URL Web App & koneksi.');
       }
@@ -1054,7 +1062,7 @@
     }
 
     async function updateField(type, id, field, value) {
-      const list = type === 'stories' ? storyItems : contentItems;
+      const list = type === 'stories' ? storyItems : (type === 'goal' ? goalItems : contentItems);
       const idx = list.findIndex(x => String(x.id) === String(id));
       if (idx !== -1 && list[idx][field] === value) return;
       if (idx !== -1) list[idx][field] = value;
@@ -1119,6 +1127,56 @@
       renderContent();
       renderStories();
       renderPlannerWinningList();
+      renderGoal();
+    }
+
+    function fmtNum(v) {
+      const n = Number(String(v ?? '').replace(/[^0-9.-]/g, ''));
+      return isNaN(n) ? escHtml(v ?? '') : n.toLocaleString('id-ID');
+    }
+
+    function renderGoal() {
+      const box = document.getElementById('boardGoal');
+      if (!box) return;
+      if (!goalItems.length) {
+        box.innerHTML = '<div class="card"><strong>Data GOAL belum terbaca.</strong><div style="font-size:0.84rem;color:var(--muted);margin-top:6px;">Pastikan Apps Script sudah memakai patch dukungan GOAL lalu di-deploy ulang sebagai versi baru.</div></div>';
+        return;
+      }
+      const byKat = k => goalItems.filter(g => g.kategori === k);
+      const main = goalItems.find(g => g.id === 'goal_utama_2027') || byKat('goal_utama')[0] || {};
+      const target = Number(main.target) || 0;
+      const aktual = Number(main.aktual) || 0;
+      const pct = target ? Math.min(100, Math.round(aktual / target * 1000) / 10) : 0;
+      const monthly = byKat('target_bulanan');
+      const subs = byKat('turunan_goal');
+      const kpis = byKat('kpi_pendukung');
+      const decisions = byKat('keputusan');
+      box.innerHTML =
+        '<div class="card"><div class="content-section-title">Goal Utama 2027</div>' +
+        '<div style="font-size:1.02rem;font-weight:700;color:var(--primary);">' + escHtml(main.tujuan || '') + '</div>' +
+        '<div class="goal-progress"><div class="goal-progress-bar" style="width:' + pct + '%"></div></div>' +
+        '<div style="font-size:0.84rem;"><strong>' + fmtNum(aktual) + '</strong> dari <strong>' + fmtNum(target) + '</strong> ' + escHtml(main.satuan || '') + ' (' + pct + '%)</div>' +
+        '<div style="font-size:0.78rem;color:var(--muted);margin-top:4px;">' + escHtml(main.catatan || '') + '</div></div>' +
+        '<div class="card"><div class="content-section-title">Target Followers Bulanan</div>' +
+        '<div style="overflow-x:auto;"><table class="goal-table"><thead><tr><th>Periode</th><th>Target</th><th>Aktual akhir bulan</th><th>Selisih</th><th>Status</th></tr></thead><tbody>' +
+        monthly.map(g => {
+          const t = Number(g.target) || 0;
+          const a = g.aktual === '' || g.aktual == null ? null : Number(g.aktual);
+          const diff = a === null ? '' : fmtNum(a - t);
+          const status = a === null ? 'Belum diisi' : (a >= t ? 'Tercapai' : 'Di bawah target');
+          return '<tr><td>' + escHtml(g.periode) + '</td><td>' + fmtNum(t) + '</td>' +
+            '<td><input type="number" value="' + escHtml(g.aktual || '') + '" onchange="updateField(\'goal\',\'' + escHtml(g.id) + '\',\'aktual\',this.value)" /></td>' +
+            '<td>' + diff + '</td><td><span class="goal-badge">' + status + '</span></td></tr>';
+        }).join('') +
+        '</tbody></table></div></div>' +
+        '<div class="card"><div class="content-section-title">Turunan Goal & KPI</div>' +
+        subs.map(g => '<div style="margin-bottom:10px;"><strong>' + escHtml(g.tujuan) + '</strong><div style="font-size:0.82rem;color:var(--muted);">' + escHtml(g.kpi) + '</div></div>').join('') +
+        '<div class="content-section-title" style="margin-top:14px;">KPI Pendukung</div>' +
+        kpis.map(g => '<div style="margin-bottom:6px;"><span class="goal-badge">' + escHtml(g.kpi) + '</span> <span style="font-size:0.84rem;">' + escHtml(g.tujuan) + '</span></div>').join('') +
+        '</div>' +
+        '<div class="card"><div class="content-section-title">Keputusan & Pagar</div>' +
+        decisions.map(g => '<div style="margin-bottom:10px;"><strong>' + escHtml(g.tujuan) + '</strong><div style="font-size:0.82rem;color:var(--muted);">' + escHtml(g.catatan) + '</div></div>').join('') +
+        '</div>';
     }
 
     function renderCalendar() {
